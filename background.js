@@ -30,6 +30,7 @@
         uniform float uRadius;    // ring radius in CSS px
         uniform vec2  uTilt;      // camera yaw / pitch (radians)
         uniform float uIntensity;
+        uniform float uDark;      // 1 on the dark appearance, 0 on light
         uniform float uMaxPoint;
 
         varying vec4  vColor;
@@ -106,11 +107,11 @@
             float edge = smoothstep(0.0, 1.0, (1.0 - zt) * 8.0) * smoothstep(0.0, 1.0, zt * 8.0);
 
             float hueT = fract(atan(-dir.y, dir.x) / 6.2831853 + 1.0 + uTime * 0.008);
-            vec3 dust = vec3(0.62, 0.62, 0.66);
+            vec3 dust = mix(vec3(0.42, 0.43, 0.48), vec3(0.62, 0.62, 0.66), uDark);
             float colorMix = smoothstep(0.08, 0.55, prox);
             vec3 col = mix(dust, palette(hueT), colorMix);
 
-            float alpha = mix(0.38, 0.95, colorMix);
+            float alpha = mix(mix(0.34, 0.38, uDark), 0.95, colorMix);
             alpha *= fogFar * fogNear * edge * uIntensity * mix(0.75, 1.0, aSeed.z);
 
             // --- point sprite sizing in device pixels
@@ -215,7 +216,7 @@
         }
         gl.useProgram(program);
 
-        ['uTime', 'uRes', 'uDpr', 'uSpread', 'uFocus', 'uRadius', 'uTilt', 'uIntensity', 'uMaxPoint']
+        ['uTime', 'uRes', 'uDpr', 'uSpread', 'uFocus', 'uRadius', 'uTilt', 'uIntensity', 'uDark', 'uMaxPoint']
             .forEach(n => { uniforms[n] = gl.getUniformLocation(program, n); });
 
         const range = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE);
@@ -317,6 +318,7 @@
         gl.uniform1f(uniforms.uRadius, state.radius);
         gl.uniform2f(uniforms.uTilt, state.tiltX, state.tiltY);
         gl.uniform1f(uniforms.uIntensity, reduceMotion.matches ? 0.85 : state.intensity);
+        gl.uniform1f(uniforms.uDark, document.documentElement.dataset.theme === 'dark' ? 1 : 0);
         gl.uniform1f(uniforms.uMaxPoint, maxPointSize);
         gl.drawArrays(gl.POINTS, 0, particleCount);
     }

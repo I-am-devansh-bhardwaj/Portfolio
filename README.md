@@ -18,7 +18,7 @@ The portfolio is a small operating system in the browser. Each part of my work i
 - **Devan**: ask anything, with answers tailored for a recruiter, engineer, founder or creator
 - **Terminal**: try `help`, `whoami`, `projects`, `ask what is orbnet`
 
-Press **⌘K / Ctrl+K** anywhere for Spotlight search. On phones the desktop becomes a home screen and apps open full screen.
+Press **⌘K / Ctrl+K** anywhere for Spotlight search. The desktop is light by default, with a dark mode in Settings → Appearance. On phones and tablets in portrait, the desktop becomes a home screen and apps open full screen; on desktop, each window's content adapts to the window's own size.
 
 ## Built with
 

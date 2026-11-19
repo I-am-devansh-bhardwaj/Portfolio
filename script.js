@@ -21,6 +21,7 @@ Right now most of my spare time goes into data structures and algorithms in C++.
         orbnet: `**Orbnet** — founder and lead developer, May 2026 to now.
 
 - An internship discovery platform for students that also helps early-stage startups find talent.
+- It tracks the career pages of 80+ companies and brings every internship, trainee and entry-level role into one list, refreshed every 6 hours.
 - Avichal Techno Labs signed on as our first paying partner.
 - I run it end to end: building the platform, deploying it, onboarding users and running the Google Ads campaigns.
 - Organised **Hackathon Paradise**, a 12-hour online hackathon with a ₹10K prize pool.
@@ -167,7 +168,7 @@ Some things you could ask about:
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const phoneQuery = window.matchMedia('(max-width: 760px), (max-height: 520px)');
+    const phoneQuery = window.matchMedia('(max-width: 900px), (max-height: 520px)');
     const isPhone = () => phoneQuery.matches;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
@@ -411,7 +412,7 @@ Some things you could ask about:
         closeOsMenu();
 
         if (win.hidden) {
-            if (!win.dataset.placed || opts.place) {
+            if (!isPhone() && (!win.dataset.placed || opts.place)) {
                 placeWindow(win, id, opts.place);
                 win.dataset.placed = '1';
             }
@@ -499,13 +500,25 @@ Some things you could ask about:
         win.addEventListener('focusin', () => focusWin(win));
     }
 
-    // Keep windows reachable after the browser window shrinks
+    // After the browser window changes size, shrink and move windows so they stay fully on screen
     function keepWindowsOnScreen() {
         if (isPhone()) return;
+        const top = menubarHeight() + 8;
+        const bottom = window.innerHeight - DOCK_SPACE;
         visibleWins().forEach(win => {
-            const r = win.getBoundingClientRect();
-            win.style.left = clamp(r.left, 120 - r.width, window.innerWidth - 120) + 'px';
-            win.style.top = clamp(r.top, menubarHeight(), window.innerHeight - 60) + 'px';
+            if (!win.dataset.placed) {
+                // Opened full screen on a phone or tablet, now shown as a window: give it a proper spot
+                placeWindow(win, win.dataset.app);
+                win.dataset.placed = '1';
+                return;
+            }
+            if (win.classList.contains('max')) return;
+            const w = Math.min(win.offsetWidth, window.innerWidth - 16);
+            const h = Math.min(win.offsetHeight, bottom - top);
+            win.style.width = w + 'px';
+            win.style.height = h + 'px';
+            win.style.left = clamp(win.offsetLeft, 8, window.innerWidth - w - 8) + 'px';
+            win.style.top = clamp(win.offsetTop, top, Math.max(top, bottom - h)) + 'px';
         });
     }
 
@@ -679,6 +692,24 @@ Some things you could ask about:
         notify({ app: 'settings', title: audioMuted ? 'Sound off' : 'Sound on', timeout: 1800 });
     });
     $('#soundSwitch').addEventListener('click', () => setSound(audioMuted));
+
+    function setTheme(name, announce) {
+        const dark = name === 'dark';
+        if (dark) document.documentElement.dataset.theme = 'dark';
+        else document.documentElement.removeAttribute('data-theme');
+        store.set('devansh_theme', dark ? 'dark' : 'light');
+        $$('.seg[data-theme-choice]').forEach(b => b.classList.toggle('active', b.dataset.themeChoice === (dark ? 'dark' : 'light')));
+        const meta = $('meta[name="theme-color"]');
+        if (meta) meta.content = dark ? '#08080a' : '#f3f3f1';
+        if (announce) notify({ app: 'settings', title: dark ? 'Dark mode on' : 'Light mode on', timeout: 1800 });
+    }
+
+    $$('.seg[data-theme-choice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setTheme(btn.dataset.themeChoice);
+            playChime('click');
+        });
+    });
 
     function setMotion(on) {
         document.body.classList.toggle('field-paused', !on);
@@ -1201,6 +1232,7 @@ Some things you could ask about:
                 '  ask <question>    ask Devan anything',
                 '  open <app>        open an app: projects, youtube, contact, orbnet…',
                 '  ls, cat <file>    look around',
+                '  theme light|dark  change the appearance',
                 '  clear             clear the screen',
                 '  exit              close the terminal'
             ].join('\n'));
@@ -1240,6 +1272,12 @@ Some things you could ask about:
         linkedin() { tprint('Opening LinkedIn…', 't-dim'); openLink('https://www.linkedin.com/in/devansh-bhardwaj-b82632324/'); },
         date: () => tprint(new Date().toString()),
         echo: (args) => tprint(args || ''),
+        theme(args) {
+            const choice = (args || '').toLowerCase();
+            if (choice !== 'light' && choice !== 'dark') return tprint('usage: theme light | theme dark', 't-dim');
+            setTheme(choice, true);
+            tprint(`Switched to ${choice} mode.`, 't-ok');
+        },
         sudo() {
             tprint('Permission granted. Opening Contact so you can hire Devansh…', 't-ok');
             openApp('contact');
@@ -1315,6 +1353,8 @@ Some things you could ask about:
         { label: 'Avichal Techno Labs', app: 'projects', project: 'avichal', sub: 'Project', kw: 'freelance website' },
         { label: 'Vidhyasthali Library', app: 'projects', project: 'library', sub: 'Project', kw: 'freelance website barmer' },
         { label: 'Client blog platform', app: 'projects', project: 'blog', sub: 'Project', kw: 'palarsoft internship' },
+        { label: 'Light mode', app: 'settings', sub: 'Appearance', kw: 'theme white appearance', run: () => setTheme('light', true) },
+        { label: 'Dark mode', app: 'settings', sub: 'Appearance', kw: 'theme black night appearance', run: () => setTheme('dark', true) },
         { label: 'Copy email address', app: 'contact', sub: 'Action', kw: 'email mail copy', run: () => $('#copyEmailBtn').click() },
         { label: 'GitHub', app: 'contact', sub: 'Link', kw: 'code repos', url: 'https://github.com/I-am-devansh-bhardwaj' },
         { label: 'LinkedIn', app: 'contact', sub: 'Link', kw: 'profile', url: 'https://www.linkedin.com/in/devansh-bhardwaj-b82632324/' }
@@ -1462,6 +1502,7 @@ Some things you could ask about:
     // INIT
     // ===================================================================
     $$('section.win').forEach(buildWindow);
+    setTheme(store.get('devansh_theme') === 'dark' ? 'dark' : 'light');
     setSound(!audioMuted);
     setMotion(store.get('devansh_motion') !== '0');
     applyAvatar(activeAvatar, false);

@@ -8,8 +8,7 @@
     <meta name="description"
         content="Devansh Bhardwaj — B.Tech CSE student at GIT Jaipur (RTU Kota), founder of Orbnet and frontend developer. Explore his work in Devansh OS, an interactive portfolio.">
     <meta name="author" content="Devansh Bhardwaj">
-    <meta name="theme-color" content="#08080a">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#f3f3f1">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Devansh Bhardwaj — Developer & Founder of Orbnet">
@@ -26,13 +25,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=20">
+    <!-- Apply the saved appearance before first paint (light is the default) -->
+    <script>
+        try { if (localStorage.getItem('devansh_theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) { }
+    </script>
+    <link rel="stylesheet" href="style.css?v=21">
 </head>
 
 <body>
     <!-- Boot screen -->
     <div class="boot" id="boot" aria-hidden="true">
-        <div class="boot-mark"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="#f3f1ec"/></svg></div>
+        <div class="boot-mark"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg></div>
         <p class="boot-name">Devansh OS</p>
         <div class="boot-bar"><span id="bootProgress"></span></div>
     </div>
@@ -45,7 +48,7 @@
     <header class="menubar">
         <div class="menubar-left">
             <button class="menu-logo" id="osMenuBtn" type="button" aria-haspopup="menu" aria-expanded="false"
-                aria-label="Devansh OS menu"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="#f3f1ec"/></svg></button>
+                aria-label="Devansh OS menu"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg></button>
             <span class="menu-app" id="menuAppName">Devansh OS</span>
             <nav class="menu-links" aria-label="Quick open">
                 <button type="button" data-open="projects">Projects</button>
@@ -76,7 +79,7 @@
                     <line x1="21" y1="21" x2="16.2" y2="16.2"></line>
                 </svg>
             </button>
-            <button class="menu-icon menu-devan" type="button" data-open="devan" aria-label="Ask Devan"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="#f3f1ec"/></svg></button>
+            <button class="menu-icon menu-devan" type="button" data-open="devan" aria-label="Ask Devan"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg></button>
             <time class="menu-clock" id="menuClock"></time>
         </div>
     </header>
@@ -105,7 +108,7 @@
             <button class="desk-icon phone-only" type="button" data-open="skills"><span class="app-icon i-skills"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="desk-label">Skills</span></button>
             <button class="desk-icon" type="button" data-open="contact"><span class="app-icon i-contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="desk-label">Contact</span></button>
             <button class="desk-icon" type="button" data-open="terminal"><span class="app-icon i-terminal"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><span class="desk-label">Terminal</span></button>
-            <button class="desk-icon phone-only" type="button" data-open="devan"><span class="app-icon i-devan"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="#f3f1ec"/></svg></span><span class="desk-label">Devan</span></button>
+            <button class="desk-icon phone-only" type="button" data-open="devan"><span class="app-icon i-devan"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg></span><span class="desk-label">Devan</span></button>
             <button class="desk-icon phone-only" type="button" data-open="settings"><span class="app-icon i-settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="desk-label">Settings</span></button>
         </div>
 
@@ -169,12 +172,14 @@
 
                 <div class="finder-main">
                     <article class="project active" data-project="orbnet">
-                        <img src="project-orbnet.jpg" alt="Orbnet platform" class="project-shot" loading="lazy" width="1024" height="528">
+                        <img src="project-orbnet.jpg" alt="Orbnet homepage: internships and fresher jobs, straight from company career pages" class="project-shot" loading="lazy" width="1024" height="576">
                         <p class="project-kind">Startup · Founder and lead developer · May 2026 to now</p>
                         <h3>Orbnet</h3>
                         <p>An internship discovery platform for students that also helps early-stage startups find
-                            talent. Avichal Techno Labs signed on as the first paying partner. I build and deploy the
-                            platform, onboard users and run the Google Ads campaigns.</p>
+                            talent. It tracks the career pages of 80+ companies and brings every internship, trainee
+                            and entry-level role into one list, refreshed every 6 hours. Avichal Techno Labs signed on
+                            as the first paying partner. I build and deploy the platform, onboard users and run the
+                            Google Ads campaigns.</p>
                         <ul class="tags"><li>Startup</li><li>Full-stack</li><li>Google Ads</li><li>Operations</li></ul>
                         <div class="project-actions">
                             <a class="btn primary" href="https://orbnet.in" target="_blank" rel="noopener noreferrer">Visit orbnet.in</a>
@@ -440,7 +445,7 @@
             <div class="devan">
                 <div class="devan-top">
                     <div class="devan-id">
-                        <span class="app-icon i-devan small"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="#f3f1ec"/></svg></span>
+                        <span class="app-icon i-devan small"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg></span>
                         <div>
                             <p class="devan-name">Devan</p>
                             <p class="devan-sub">Devansh's AI twin</p>
@@ -511,6 +516,13 @@
             <div class="pad settings">
                 <h2 class="app-heading">Settings</h2>
                 <div class="setting">
+                    <div><p class="setting-name">Appearance</p><p class="muted">Light or dark desktop</p></div>
+                    <div class="segmented" role="group" aria-label="Appearance">
+                        <button class="seg active" type="button" data-theme-choice="light">Light</button>
+                        <button class="seg" type="button" data-theme-choice="dark">Dark</button>
+                    </div>
+                </div>
+                <div class="setting">
                     <div><p class="setting-name">Profile photo</p><p class="muted">Shown on About and in Devan's replies</p></div>
                     <div class="segmented" role="group" aria-label="Profile photo">
                         <button class="seg active" type="button" data-avatar="bridge">Photo</button>
@@ -527,7 +539,7 @@
                     <button class="switch" id="motionSwitch" type="button" role="switch" aria-checked="true" aria-label="Wallpaper motion"><span></span></button>
                 </div>
                 <div class="about-os">
-                    <span class="app-icon i-devan small"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="#f3f1ec"/></svg></span>
+                    <span class="app-icon i-devan small"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg></span>
                     <div>
                         <p class="setting-name">Devansh OS 1.0</p>
                         <p class="muted">Built with HTML, CSS, JavaScript and WebGL. No frameworks.</p>
@@ -539,7 +551,7 @@
 
     <!-- Dock -->
     <nav class="dock" aria-label="Apps">
-        <button class="dock-item" type="button" data-open="devan" aria-label="Devan"><span class="app-icon i-devan"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="#f3f1ec"/></svg></span><span class="dock-tip">Devan</span></button>
+        <button class="dock-item" type="button" data-open="devan" aria-label="Devan"><span class="app-icon i-devan"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g stroke-width="2.6" stroke-linecap="round"><line x1="16.0" y1="8.5" x2="16.0" y2="3.5" stroke="#4285f4"/><line x1="19.8" y1="9.5" x2="22.2" y2="5.2" stroke="#6b6cf5"/><line x1="22.5" y1="12.2" x2="26.8" y2="9.8" stroke="#9461f7"/><line x1="23.5" y1="16.0" x2="28.5" y2="16.0" stroke="#c14fa0"/><line x1="22.5" y1="19.8" x2="26.8" y2="22.2" stroke="#ed4a6e"/><line x1="19.8" y1="22.5" x2="22.2" y2="26.8" stroke="#f38a3d"/><line x1="16.0" y1="23.5" x2="16.0" y2="28.5" stroke="#fabd14"/><line x1="12.3" y1="22.5" x2="9.8" y2="26.8" stroke="#f6a225"/><line x1="9.5" y1="19.8" x2="5.2" y2="22.3" stroke="#f56a2e"/><line x1="8.5" y1="16.0" x2="3.5" y2="16.0" stroke="#e8503f"/><line x1="9.5" y1="12.2" x2="5.2" y2="9.7" stroke="#a35fd0"/><line x1="12.2" y1="9.5" x2="9.7" y2="5.2" stroke="#4f7cf0"/></g><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg></span><span class="dock-tip">Devan</span></button>
         <button class="dock-item desk-only" type="button" data-open="about" aria-label="About me"><span class="app-icon i-about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span class="dock-tip">About me</span></button>
         <button class="dock-item" type="button" data-open="projects" aria-label="Projects"><span class="app-icon i-projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="dock-tip">Projects</span></button>
         <button class="dock-item desk-only" type="button" data-open="experience" aria-label="Experience"><span class="app-icon i-experience"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="dock-tip">Experience</span></button>
@@ -573,8 +585,8 @@
         <img id="lightboxImg" alt="">
     </div>
 
-    <script src="background.js?v=20"></script>
-    <script src="script.js?v=20"></script>
+    <script src="background.js?v=21"></script>
+    <script src="script.js?v=21"></script>
 </body>
 
 </html>
