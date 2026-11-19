@@ -1,28 +1,34 @@
-# Devansh Bhardwaj — Portfolio
+# Devansh OS — portfolio of Devansh Bhardwaj
 
-Personal portfolio of Devansh Bhardwaj: B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota), founder of [Orbnet](https://orbnet.in), and frontend developer.
+B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota), founder of [Orbnet](https://orbnet.in), and frontend developer.
 
-The site works like a conversation. Visitors pick a topic or type a question, and the page answers in my own words. Every answer is written by hand; a small keyword scorer picks the right one, so nothing is generated.
+**Live:** https://i-am-devansh-bhardwaj.github.io/Portfolio/
 
-## What's in it
+The portfolio is a small operating system in the browser. Each part of my work is an app on the desktop: open it, drag it around, minimise it to the dock, or ask **Devan**, my AI twin, who answers questions about my work in my own words.
 
-- **Conversation-style answers** about Orbnet, my Palarsoft internship, Vidhyasthali Library (freelance), the Algorithm Soft YouTube channel, Hackathon Paradise (organised through Orbnet), skills and contact details.
-- **"Answers for" selector**: Recruiter, Engineer, Founder or Creator. Each adds a short note aimed at that reader.
-- **Work panel** with project cards, the internship certificate (full-size view and download), skills and a contact card.
-- **3D particle field** built with raw WebGL. Thousands of particles drift toward the camera, and a coloured ring follows the cursor. It dims during conversations and stays still when the visitor has reduced motion turned on.
-- **Small 3D touches**: cards tilt toward the pointer and the profile photo has an orbiting ring.
-- **Responsive** from 320px phones to wide desktops, including phones held sideways.
-- **Accessible**: keyboard-navigable, with visible focus states and labelled controls.
+## Apps
+
+- **About me**: who I am, at a glance
+- **Projects**: Orbnet, the Avichal Techno Labs and Vidhyasthali Library websites (freelance), a client blog platform, Hackathon Paradise and Algorithm Soft
+- **Experience**: timeline of roles and education
+- **Algorithm Soft**: videos from my YouTube channel
+- **Hackathon Paradise**: the hackathon I organised through Orbnet
+- **Certificate**: my MCA-recognised Palarsoft internship certificate
+- **Skills**, **Contact** (with a compose form), **Settings**
+- **Devan**: ask anything, with answers tailored for a recruiter, engineer, founder or creator
+- **Terminal**: try `help`, `whoami`, `projects`, `ask what is orbnet`
+
+Press **⌘K / Ctrl+K** anywhere for Spotlight search. On phones the desktop becomes a home screen and apps open full screen.
 
 ## Built with
 
-Plain HTML, CSS and JavaScript, with no framework and no build step. WebGL for the background. Fonts: Google Sans and Google Sans Code.
+Plain HTML, CSS and JavaScript, with no framework and no build step. The wallpaper is a 3D particle field rendered with WebGL in a single draw call.
 
 ```
-index.html      markup: sidebar, conversation, work panel
-style.css       design tokens, layout, animation, responsive rules
-script.js       answers, intent matching, markdown rendering, UI state
-background.js   WebGL particle field
+index.html      desktop, dock and the content of every app
+style.css       windows, dock, apps, phone layout
+script.js       window manager, Spotlight, terminal, Devan
+background.js   WebGL particle wallpaper
 ```
 
 ## Run locally
@@ -31,12 +37,11 @@ background.js   WebGL particle field
 python3 -m http.server 3000
 ```
 
-Then open http://localhost:3000. Opening `index.html` directly also works.
+Then open http://localhost:3000.
 
 ## Contact
 
 - Email: [devanshbhardwaj375@gmail.com](mailto:devanshbhardwaj375@gmail.com)
 - LinkedIn: [devansh-bhardwaj](https://www.linkedin.com/in/devansh-bhardwaj-b82632324/)
-- Orbnet: [orbnet.in](https://orbnet.in)
+- GitHub: [I-am-devansh-bhardwaj](https://github.com/I-am-devansh-bhardwaj)
 - YouTube: [@algorithmsoft](https://www.youtube.com/@algorithmsoft)
-- Vidhyasthali Library: [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)

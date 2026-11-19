@@ -255,14 +255,9 @@
         lastPointerTime: 0
     };
 
-    // Resting position of the ring: centre of the main stage, slightly above middle
+    // Resting position of the ring: middle of the desktop, a little above centre
     function homePoint() {
-        const stage = document.getElementById('mainStage');
-        if (stage) {
-            const rect = stage.getBoundingClientRect();
-            if (rect.width > 0) return { x: rect.left + rect.width * 0.5, y: rect.top + rect.height * 0.4 };
-        }
-        return { x: width * 0.5, y: height * 0.42 };
+        return { x: width * 0.5, y: height * 0.44 };
     }
 
     function resize() {
@@ -330,6 +325,12 @@
     let rafId = 0;
 
     function frame(now) {
+        // Settings → Wallpaper motion off: keep the last frame on screen
+        if (document.body.classList.contains('field-paused')) {
+            lastTime = -1;
+            rafId = requestAnimationFrame(frame);
+            return;
+        }
         // Frames elapsed at 60fps, measured between rAF timestamps only (they can lag
         // performance.now()); clamped so a negative or huge dt can't make the easing diverge.
         if (lastTime < 0) lastTime = now;
@@ -358,8 +359,8 @@
         state.radiusVel *= Math.pow(damping, dt);
         state.radius += state.radiusVel * dt;
 
-        // Dim the field while a conversation is on screen so text stays readable
-        state.intensityTarget = document.body.classList.contains('is-chatting') ? 0.3 : 1;
+        // Dim the field behind full-screen apps so their text stays readable
+        state.intensityTarget = document.body.classList.contains('field-dim') ? 0.35 : 1;
         state.intensity += (state.intensityTarget - state.intensity) * (1 - Math.pow(1 - 0.04, dt));
 
         render(now);
