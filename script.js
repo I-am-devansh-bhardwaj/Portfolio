@@ -247,6 +247,7 @@ Some things you could ask about:
         store.set('devansh_audio_muted', audioMuted ? '1' : '0');
         $('#soundBtn').setAttribute('aria-pressed', String(on));
         $('#soundSwitch').setAttribute('aria-checked', String(on));
+        syncControlCenter();
     }
 
     // ===================================================================
@@ -406,22 +407,68 @@ Some things you could ask about:
         document.body.classList.toggle('field-dim', (isPhone() && open.length > 0) || open.some(w => w.classList.contains('max')));
     }
 
+    // macOS-style zoom: a window grows out of the icon that opened it
+    function animateOpen(win, source) {
+        if (reduceMotion) return;
+        if (isPhone() || !win.animate || !source || !source.getClientRects().length) {
+            win.classList.add('opening');
+            win.addEventListener('animationend', () => win.classList.remove('opening'), { once: true });
+            return;
+        }
+        const from = source.getBoundingClientRect();
+        const to = win.getBoundingClientRect();
+        const scale = clamp(from.width / to.width, 0.05, 1);
+        const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+        const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+        win.animate([
+            { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0 },
+            { opacity: 1, offset: 0.3 },
+            { transform: 'none', opacity: 1 }
+        ], { duration: 380, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+    }
+
+    // The dock icon bounces while its app launches
+    function bounceDock(id) {
+        const item = $(`.dock-item[data-open="${id}"]`);
+        if (!item || reduceMotion || isPhone() || !item.animate) return;
+        item.animate([
+            { transform: 'translateY(0)' },
+            { transform: 'translateY(-16px)', offset: 0.3 },
+            { transform: 'translateY(0)', offset: 0.6 },
+            { transform: 'translateY(-6px)', offset: 0.8 },
+            { transform: 'translateY(0)' }
+        ], { duration: 650, easing: 'ease-out' });
+    }
+
+    // Animate a size/position change (maximize, snap)
+    function animateGeometry(win, change) {
+        if (reduceMotion) {
+            change();
+            return;
+        }
+        win.classList.add('geom-anim');
+        change();
+        clearTimeout(win.geomTimer);
+        win.geomTimer = setTimeout(() => win.classList.remove('geom-anim'), 320);
+    }
+
     function openApp(id, opts = {}) {
         const win = wins[id];
         if (!win) return null;
         closeOsMenu();
+        closeControlCenter();
+        setMission(false);
 
         if (win.hidden) {
+            const wasRunning = win.classList.contains('minimized');
             if (!isPhone() && (!win.dataset.placed || opts.place)) {
                 placeWindow(win, id, opts.place);
                 win.dataset.placed = '1';
             }
             win.classList.remove('minimized');
             win.hidden = false;
-            if (!reduceMotion) {
-                win.classList.add('opening');
-                win.addEventListener('animationend', () => win.classList.remove('opening'), { once: true });
-            }
+            animateOpen(win, opts.from || $(`.dock-item[data-open="${id}"]`));
+            if (!wasRunning) bounceDock(id);
             playChime('open');
         }
         focusWin(win);
@@ -470,27 +517,109 @@ Some things you could ask about:
     function toggleMax(id) {
         const win = wins[id];
         if (!win || isPhone()) return;
-        win.classList.toggle('max');
+        const maximize = !win.classList.contains('max');
+        animateGeometry(win, () => win.classList.toggle('max', maximize));
         focusWin(win);
         syncState();
     }
 
     function enableDrag(win, bar) {
         let drag = null;
+        const preview = $('#snapPreview');
+
+        // Drag to the left or right edge to fill half the screen, or to the top to maximize
+        const zoneAt = (x, y) => {
+            if (y <= menubarHeight() + 2) return 'max';
+            if (x <= 6) return 'left';
+            if (x >= window.innerWidth - 6) return 'right';
+            return null;
+        };
+        const zoneRect = (zone) => {
+            const top = menubarHeight() + 8;
+            const height = window.innerHeight - top - DOCK_SPACE + 4;
+            const half = (window.innerWidth - 24) / 2;
+            if (zone === 'left') return { left: 8, top, width: half, height };
+            if (zone === 'right') return { left: 16 + half, top, width: half, height };
+            return { left: 8, top, width: window.innerWidth - 16, height };
+        };
+        const showPreview = (zone) => {
+            if (!zone) {
+                preview.hidden = true;
+                return;
+            }
+            const r = zoneRect(zone);
+            Object.assign(preview.style, {
+                left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', zIndex: String(zTop - 1)
+            });
+            preview.hidden = false;
+        };
+        const snapTo = (zone) => {
+            if (zone === 'max') {
+                animateGeometry(win, () => win.classList.add('max'));
+                syncState();
+                return;
+            }
+            if (!win.dataset.snap) win.dataset.prevSize = `${win.offsetWidth},${win.offsetHeight}`;
+            const r = zoneRect(zone);
+            win.dataset.snap = zone;
+            animateGeometry(win, () => {
+                win.style.left = r.left + 'px';
+                win.style.top = r.top + 'px';
+                win.style.width = r.width + 'px';
+                win.style.height = r.height + 'px';
+            });
+        };
+        // Pulling a snapped or maximized window away restores its old size under the pointer
+        const unsnap = (e) => {
+            const rect = win.getBoundingClientRect();
+            const ratio = (e.clientX - rect.left) / rect.width;
+            win.classList.remove('max');
+            let w = win.offsetWidth;
+            let h = win.offsetHeight;
+            if (win.dataset.snap) {
+                const [pw, ph] = (win.dataset.prevSize || '').split(',').map(Number);
+                w = pw || APPS[win.dataset.app].w;
+                h = ph || APPS[win.dataset.app].h;
+                delete win.dataset.snap;
+            }
+            win.style.width = w + 'px';
+            win.style.height = h + 'px';
+            drag.dx = w * ratio;
+            drag.dy = e.clientY - rect.top;
+            syncState();
+        };
+
         bar.addEventListener('pointerdown', (e) => {
-            if (isPhone() || e.button !== 0 || e.target.closest('button') || win.classList.contains('max')) return;
+            if (isPhone() || e.button !== 0 || e.target.closest('button') || document.body.classList.contains('mission')) return;
             focusWin(win);
-            drag = { id: e.pointerId, dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
+            win.style.zIndex = (zTop += 2);
+            drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop, moving: false, zone: null };
             bar.setPointerCapture(e.pointerId);
         });
         bar.addEventListener('pointermove', (e) => {
             if (!drag || e.pointerId !== drag.id) return;
+            if (!drag.moving) {
+                if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) return;
+                drag.moving = true;
+                if (win.classList.contains('max') || win.dataset.snap) unsnap(e);
+            }
             const x = clamp(e.clientX - drag.dx, 120 - win.offsetWidth, window.innerWidth - 120);
             const y = clamp(e.clientY - drag.dy, menubarHeight(), window.innerHeight - 60);
             win.style.left = x + 'px';
             win.style.top = y + 'px';
+            const zone = zoneAt(e.clientX, e.clientY);
+            if (zone !== drag.zone) {
+                drag.zone = zone;
+                showPreview(zone);
+            }
         });
-        const end = (e) => { if (drag && e.pointerId === drag.id) drag = null; };
+        const end = (e) => {
+            if (!drag || e.pointerId !== drag.id) return;
+            const zone = drag.moving ? drag.zone : null;
+            drag = null;
+            showPreview(null);
+            if (zone) snapTo(zone);
+        };
         bar.addEventListener('pointerup', end);
         bar.addEventListener('pointercancel', end);
         bar.addEventListener('dblclick', (e) => {
@@ -544,6 +673,7 @@ Some things you could ask about:
 
     const ACTIONS = {
         spotlight: () => openSpotlight(),
+        mission: () => setMission(!document.body.classList.contains('mission')),
         'show-desktop': () => visibleWins().forEach(w => minimizeApp(w.dataset.app)),
         restart: () => {
             session.remove('devansh_booted');
@@ -564,8 +694,23 @@ Some things you could ask about:
     // GLOBAL CLICK ROUTING (data-open, data-ask, data-zoom, data-win, ...)
     // ===================================================================
     document.addEventListener('click', (e) => {
+        // In Mission Control, clicking a window brings it forward; clicking anything else just leaves
+        if (document.body.classList.contains('mission') && !e.target.closest('#missionBtn')) {
+            const picked = e.target.closest('.win');
+            setMission(false);
+            if (picked) {
+                focusWin(picked);
+                return;
+            }
+        }
         if (!e.target.closest('#osMenu, #osMenuBtn')) closeOsMenu();
         if (!e.target.closest('#audienceSelector')) setAudienceMenu(false);
+        if (!e.target.closest('#controlCenter, #ccBtn')) closeControlCenter();
+        if (!e.target.closest('#ctxMenu')) closeContextMenu();
+        if (e.target.id === 'desktop') {
+            $$('.win.focused').forEach(w => w.classList.remove('focused'));
+            $('#menuAppName').textContent = 'Devansh OS';
+        }
 
         const winBtn = e.target.closest('[data-win]');
         if (winBtn) {
@@ -575,7 +720,7 @@ Some things you could ask about:
         }
         const opener = e.target.closest('[data-open]');
         if (opener) {
-            openApp(opener.dataset.open);
+            openApp(opener.dataset.open, { from: opener });
             return;
         }
         const ask = e.target.closest('[data-ask]');
@@ -702,6 +847,7 @@ Some things you could ask about:
         const meta = $('meta[name="theme-color"]');
         if (meta) meta.content = dark ? '#08080a' : '#f3f3f1';
         if (announce) notify({ app: 'settings', title: dark ? 'Dark mode on' : 'Light mode on', timeout: 1800 });
+        syncControlCenter();
     }
 
     $$('.seg[data-theme-choice]').forEach(btn => {
@@ -715,6 +861,7 @@ Some things you could ask about:
         document.body.classList.toggle('field-paused', !on);
         store.set('devansh_motion', on ? '1' : '0');
         $('#motionSwitch').setAttribute('aria-checked', String(on));
+        syncControlCenter();
     }
     $('#motionSwitch').addEventListener('click', () => setMotion(document.body.classList.contains('field-paused')));
 
@@ -1183,8 +1330,11 @@ Some things you could ask about:
     // ===================================================================
     const termOut = $('#termOut');
     const termInput = $('#termInput');
+    const termPrompt = $('#termPrompt');
     const termHistory = [];
+    const bootedAt = Date.now();
     let termIndex = -1;
+    let cwd = '~';
 
     const mdToText = (md) => md
         .replace(/\*\*(.+?)\*\*/g, '$1')
@@ -1192,14 +1342,49 @@ Some things you could ask about:
         .replace(/^>\s?/gm, '')
         .replace(/^- /gm, '  • ');
 
+    function scrollTerm() {
+        const body = termOut.closest('.win-body');
+        if (body) body.scrollTop = body.scrollHeight;
+    }
+
     function tprint(text, cls) {
         const line = document.createElement('div');
         if (cls) line.className = cls;
         line.innerHTML = escapeHtml(text).replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
         termOut.appendChild(line);
-        const body = termOut.closest('.win-body');
-        if (body) body.scrollTop = body.scrollHeight;
+        scrollTerm();
     }
+
+    // Only for output assembled here from fixed strings (the neofetch colours), never from what the user typed
+    function tprintHTML(html) {
+        const line = document.createElement('div');
+        line.innerHTML = html;
+        termOut.appendChild(line);
+        scrollTerm();
+    }
+
+    const promptText = () => `devansh@os ${cwd} %`;
+    function setCwd(dir) {
+        cwd = dir;
+        termPrompt.textContent = promptText();
+    }
+
+    const uptimeMinutes = () => Math.max(1, Math.round((Date.now() - bootedAt) / 60000));
+
+    const VIDEOS = {
+        'the-truth-of-ai.mp4': 'https://www.youtube.com/watch?v=8cXKNMIJSi8',
+        'ai-will-not-replace-programmers.mp4': 'https://www.youtube.com/watch?v=yzb_Qfwg02w',
+        'earn-money-from-coding.mp4': 'https://www.youtube.com/watch?v=HskskuRby7s',
+        'faang-food-with-dsa.mp4': 'https://www.youtube.com/watch?v=iPamLrQiiwY'
+    };
+
+    const DIRS = {
+        '~': ['About.txt', 'Projects/', 'Experience/', 'Algorithm-Soft/', 'Skills.txt', 'Contact.vcf', 'Certificate.jpg', 'Hackathon-Paradise.jpg'],
+        '~/Projects': ['orbnet/', 'avichal/', 'library/', 'blog/', 'hackathon/', 'youtube/'],
+        '~/Experience': ['orbnet.md', 'hackathon-paradise.md', 'palarsoft.md', 'freelance.md', 'education.md'],
+        '~/Algorithm-Soft': Object.keys(VIDEOS)
+    };
+    const DIR_ALIASES = { projects: '~/Projects', experience: '~/Experience', 'algorithm-soft': '~/Algorithm-Soft', youtube: '~/Algorithm-Soft' };
 
     const OPENABLE = {
         about: 'about', projects: 'projects', experience: 'experience', youtube: 'youtube', 'algorithm-soft': 'youtube',
@@ -1213,33 +1398,93 @@ Some things you could ask about:
         'skills.txt': () => tprint(mdToText(KNOWLEDGE_BASE.skills)),
         'contact.vcf': () => tprint(mdToText(KNOWLEDGE_BASE.contact)),
         'certificate.jpg': () => { tprint('Opening Certificate.jpg…', 't-dim'); openApp('certificate'); },
-        'hackathon-paradise.jpg': () => { tprint('Opening Hackathon Paradise.jpg…', 't-dim'); openLightbox('hackathon-paradise.jpg', 'Hackathon Paradise poster'); }
+        'hackathon-paradise.jpg': () => { tprint('Opening Hackathon Paradise.jpg…', 't-dim'); openLightbox('hackathon-paradise.jpg', 'Hackathon Paradise poster'); },
+        'orbnet.md': () => tprint(mdToText(KNOWLEDGE_BASE.orbnet)),
+        'hackathon-paradise.md': () => tprint(mdToText(KNOWLEDGE_BASE.hackathon)),
+        'palarsoft.md': () => tprint(mdToText(KNOWLEDGE_BASE.palarsoft)),
+        'freelance.md': () => tprint(mdToText(KNOWLEDGE_BASE.freelance)),
+        'education.md': () => tprint('B.Tech CSE, second year — Global Institute of Technology (GIT), Jaipur, affiliated to Rajasthan Technical University (RTU), Kota. 2025 — 2029.')
     };
+
+    const MAN_PAGE = [
+        'DEVANSH(1)                 Devansh OS Manual                 DEVANSH(1)',
+        '',
+        'NAME',
+        '       devansh — builds products that lift off',
+        '',
+        'SYNOPSIS',
+        '       devansh [--founder orbnet] [--frontend] [--freelance] [--youtube]',
+        '',
+        'DESCRIPTION',
+        '       Second-year B.Tech CSE student at GIT Jaipur (affiliated to RTU',
+        '       Kota). Founded Orbnet, interned at Palarsoft as a frontend',
+        '       developer, and builds websites as a freelancer.',
+        '',
+        'SEE ALSO',
+        '       projects, experience, contact, ask'
+    ].join('\n');
+
+    // neofetch: the logo ring in colour, next to the system info
+    function neofetch() {
+        const c = (color, text) => `<span style="color:${color}">${escapeHtml(text)}</span>`;
+        const art = [
+            '        ' + c('#4285f4', '|') + '        ',
+            '   ' + c('#a35fd0', '\\') + '         ' + c('#9461f7', '/') + '   ',
+            ' ' + c('#e8503f', '--') + '    ' + c('#e9e6df', '.-.') + '    ' + c('#ed4a6e', '--') + ' ',
+            '       ' + c('#e9e6df', "'-'") + '       ',
+            '   ' + c('#f56a2e', '/') + '         ' + c('#f38a3d', '\\') + '   ',
+            '        ' + c('#fabd14', '|') + '        '
+        ];
+        const row = (label, value) => c('#ff7a52', label.padEnd(10)) + escapeHtml(value);
+        const info = [
+            c('#7ee2b8', 'devansh') + '@' + c('#7ee2b8', 'devansh-os'),
+            '------------------',
+            row('OS', 'Devansh OS 1.0'),
+            row('Host', 'Jaipur, Rajasthan'),
+            row('Kernel', 'JavaScript + WebGL'),
+            row('Shell', 'devsh'),
+            row('Display', `${window.innerWidth} × ${window.innerHeight}`),
+            row('Theme', document.documentElement.dataset.theme === 'dark' ? 'Dark' : 'Light'),
+            row('Apps', String(Object.keys(APPS).length)),
+            row('Uptime', `${uptimeMinutes()} min`),
+            row('Status', 'Open to roles'),
+            '',
+            ['#4285f4', '#9461f7', '#ed4a6e', '#f38a3d', '#fabd14', '#14a37f', '#0ea5c6'].map(col => c(col, '███')).join('')
+        ];
+        const lines = [];
+        for (let i = 0; i < Math.max(art.length, info.length); i++) {
+            lines.push((art[i] || ' '.repeat(17)) + '   ' + (info[i] || ''));
+        }
+        tprintHTML(lines.join('\n'));
+    }
 
     const COMMANDS = {
         help() {
             tprint([
                 'Commands',
-                '  whoami            who is Devansh',
-                '  about             short bio',
-                '  projects          things I\'ve shipped',
-                '  experience        roles and education',
-                '  skills            what I work with',
-                '  freelance         freelance websites',
-                '  youtube           Algorithm Soft videos',
-                '  hackathon         Hackathon Paradise',
-                '  contact           how to reach me',
-                '  ask <question>    ask Devan anything',
-                '  open <app>        open an app: projects, youtube, contact, orbnet…',
-                '  ls, cat <file>    look around',
-                '  theme light|dark  change the appearance',
-                '  clear             clear the screen',
-                '  exit              close the terminal'
+                '  whoami             who is Devansh',
+                '  neofetch           system info',
+                '  about              short bio',
+                '  projects           things I\'ve shipped',
+                '  experience         roles and education',
+                '  skills             what I work with',
+                '  freelance          freelance websites',
+                '  youtube            Algorithm Soft videos',
+                '  hackathon          Hackathon Paradise',
+                '  contact            how to reach me',
+                '  ask <question>     ask Devan anything',
+                '  open <app|file>    open an app: projects, youtube, contact, orbnet…',
+                '  ls, cd, pwd, cat   look around the files',
+                '  man devansh        the manual',
+                '  theme light|dark   change the appearance',
+                '  history, clear     Ctrl+L clears, Ctrl+C cancels a line',
+                '  exit               close the terminal'
             ].join('\n'));
         },
         whoami() {
             tprint('Devansh Bhardwaj — B.Tech CSE student at GIT Jaipur (RTU Kota), founder of Orbnet, frontend developer.', 't-ok');
         },
+        neofetch,
         about: () => tprint(mdToText(KNOWLEDGE_BASE.about)),
         projects: () => tprint(mdToText(KNOWLEDGE_BASE.projects)),
         experience: () => tprint(mdToText(KNOWLEDGE_BASE.resume)),
@@ -1254,19 +1499,53 @@ Some things you could ask about:
             tprint(mdToText(buildReply(args).text));
         },
         open(args) {
-            const target = OPENABLE[(args || '').toLowerCase()];
+            const name = (args || '').toLowerCase().replace(/\/$/, '');
+            if (VIDEOS[name]) {
+                tprint(`Opening ${name} on YouTube…`, 't-dim');
+                return openLink(VIDEOS[name]);
+            }
+            const target = OPENABLE[name];
             if (!target) return tprint(`open: no app called "${args || ''}". Try: open projects`, 't-dim');
             if (Array.isArray(target)) openProject(target[1]);
             else openApp(target);
-            tprint(`Opening ${args}…`, 't-dim');
+            tprint(`Opening ${name}…`, 't-dim');
         },
         ls() {
-            tprint('About.txt   Projects/   Experience/   Algorithm Soft/   Skills.txt   Contact.vcf   Certificate.jpg   Hackathon-Paradise.jpg');
+            tprint((DIRS[cwd] || []).join('   '));
         },
+        cd(args) {
+            const raw = (args || '~').trim().replace(/^["']|["']$/g, '').replace(/\/$/, '');
+            const name = raw.toLowerCase();
+            if (!name || name === '~' || name === '..' || name === '/home/devansh') return setCwd('~');
+            if (DIR_ALIASES[name]) return setCwd(DIR_ALIASES[name]);
+            if (cwd === '~/Projects' && OPENABLE[name]) {
+                tprint(`${raw} is a project, opening it…`, 't-dim');
+                return COMMANDS.open(name);
+            }
+            tprint(`cd: no such directory: ${raw}`, 't-dim');
+        },
+        pwd: () => tprint('/home/devansh' + (cwd === '~' ? '' : cwd.slice(1))),
         cat(args) {
-            const file = FILES[(args || '').toLowerCase()];
+            const name = (args || '').toLowerCase();
+            if (VIDEOS[name]) return tprint(`cat: ${args}: binary file. Try: open ${name}`, 't-dim');
+            const file = FILES[name];
             if (file) file();
             else tprint(`cat: ${args || ''}: No such file. Try: ls`, 't-dim');
+        },
+        uname: (args) => tprint(args && args.includes('-a') ? 'DevanshOS devansh-os 1.0 JavaScript WebGL Jaipur' : 'DevanshOS'),
+        uptime: () => tprint(`up ${uptimeMinutes()} min, 1 user, ${visibleWins().length} windows open`),
+        history: () => tprint(termHistory.slice().reverse().map((h, i) => `${String(i + 1).padStart(4)}  ${h}`).join('\n') || '(empty)'),
+        man(args) {
+            if ((args || '').toLowerCase() !== 'devansh') return tprint(`No manual entry for ${args || 'that'}. Try: man devansh`, 't-dim');
+            tprint(MAN_PAGE);
+        },
+        brew(args) {
+            if (!/^install\s+devansh$/i.test(args || '')) return tprint('usage: brew install devansh', 't-dim');
+            tprint('==> Downloading devansh 1.0\n==> Pouring devansh (B.Tech CSE · founder of Orbnet · frontend developer)\n==> devansh is installed. Next step: contact', 't-ok');
+        },
+        apt(args) {
+            if (!/^install\s+devansh$/i.test(args || '')) return tprint('usage: sudo apt install devansh', 't-dim');
+            tprint('Reading package lists... Done\nSetting up devansh (1.0) ...\ndevansh is ready. Next step: contact', 't-ok');
         },
         github() { tprint('Opening github.com/I-am-devansh-bhardwaj…', 't-dim'); openLink('https://github.com/I-am-devansh-bhardwaj'); },
         linkedin() { tprint('Opening LinkedIn…', 't-dim'); openLink('https://www.linkedin.com/in/devansh-bhardwaj-b82632324/'); },
@@ -1278,7 +1557,8 @@ Some things you could ask about:
             setTheme(choice, true);
             tprint(`Switched to ${choice} mode.`, 't-ok');
         },
-        sudo() {
+        sudo(args) {
+            if (/^apt\b/i.test(args || '')) return COMMANDS.apt(args.replace(/^apt\s*/i, ''));
             tprint('Permission granted. Opening Contact so you can hire Devansh…', 't-ok');
             openApp('contact');
         },
@@ -1288,13 +1568,13 @@ Some things you could ask about:
 
     function runCommand(input) {
         const line = input.trim();
-        tprint(`devansh@os ~ % ${line}`, 't-accent');
+        tprint(`${promptText()} ${line}`, 't-accent');
         if (!line) return;
         termHistory.unshift(line);
         termIndex = -1;
         const [cmd, ...rest] = line.split(/\s+/);
         const args = rest.join(' ');
-        const fn = COMMANDS[cmd.toLowerCase()];
+        const fn = Object.prototype.hasOwnProperty.call(COMMANDS, cmd.toLowerCase()) ? COMMANDS[cmd.toLowerCase()] : null;
         if (fn) fn(args);
         else if (line.endsWith('?')) COMMANDS.ask(line);
         else tprint(`command not found: ${cmd}. Type "help" for the list.`, 't-dim');
@@ -1313,10 +1593,30 @@ Some things you could ask about:
             termInput.value = termIndex >= 0 ? termHistory[termIndex] : '';
         } else if (e.key === 'Tab') {
             e.preventDefault();
-            const partial = termInput.value.toLowerCase();
-            const match = Object.keys(COMMANDS).filter(c => c.startsWith(partial));
-            if (partial && match.length === 1) termInput.value = match[0] + ' ';
-            else if (match.length > 1) tprint(match.join('   '), 't-dim');
+            const value = termInput.value;
+            const space = value.lastIndexOf(' ');
+            if (space === -1) {
+                const match = Object.keys(COMMANDS).filter(c => c.startsWith(value.toLowerCase()));
+                if (value && match.length === 1) termInput.value = match[0] + ' ';
+                else if (match.length > 1) tprint(match.join('   '), 't-dim');
+            } else {
+                const cmd = value.split(/\s+/)[0].toLowerCase();
+                const partial = value.slice(space + 1).toLowerCase();
+                const pool = cmd === 'cd' ? ['Projects', 'Experience', 'Algorithm-Soft', '..']
+                    : cmd === 'cat' ? (DIRS[cwd] || []).filter(n => !n.endsWith('/'))
+                        : cmd === 'open' ? Object.keys(OPENABLE).concat(cwd === '~/Algorithm-Soft' ? Object.keys(VIDEOS) : [])
+                            : [];
+                const match = pool.filter(n => n.toLowerCase().startsWith(partial));
+                if (match.length === 1) termInput.value = value.slice(0, space + 1) + match[0];
+                else if (match.length > 1) tprint(match.join('   '), 't-dim');
+            }
+        } else if (e.ctrlKey && e.key.toLowerCase() === 'l') {
+            e.preventDefault();
+            termOut.innerHTML = '';
+        } else if (e.ctrlKey && e.key.toLowerCase() === 'c' && termInput.selectionStart === termInput.selectionEnd) {
+            e.preventDefault();
+            tprint(`${promptText()} ${termInput.value}^C`, 't-accent');
+            termInput.value = '';
         }
     });
 
@@ -1325,7 +1625,7 @@ Some things you could ask about:
     });
 
     tprint('Devansh OS 1.0 — Terminal', 't-ok');
-    tprint('Type "help" to see what you can do.\n', 't-dim');
+    tprint('Type "help" to see what you can do, or try "neofetch".\n', 't-dim');
 
     // ===================================================================
     // SPOTLIGHT
@@ -1355,6 +1655,7 @@ Some things you could ask about:
         { label: 'Client blog platform', app: 'projects', project: 'blog', sub: 'Project', kw: 'palarsoft internship' },
         { label: 'Light mode', app: 'settings', sub: 'Appearance', kw: 'theme white appearance', run: () => setTheme('light', true) },
         { label: 'Dark mode', app: 'settings', sub: 'Appearance', kw: 'theme black night appearance', run: () => setTheme('dark', true) },
+        { label: 'Mission Control', app: 'settings', sub: 'Action', kw: 'windows overview expose activities', run: () => setMission(true) },
         { label: 'Copy email address', app: 'contact', sub: 'Action', kw: 'email mail copy', run: () => $('#copyEmailBtn').click() },
         { label: 'GitHub', app: 'contact', sub: 'Link', kw: 'code repos', url: 'https://github.com/I-am-devansh-bhardwaj' },
         { label: 'LinkedIn', app: 'contact', sub: 'Link', kw: 'profile', url: 'https://www.linkedin.com/in/devansh-bhardwaj-b82632324/' }
@@ -1377,7 +1678,10 @@ Some things you could ask about:
             li.className = i === spotIndex ? 'active' : '';
             li.appendChild(iconFor(item.app));
             li.insertAdjacentHTML('beforeend', `<b>${escapeHtml(item.label)}</b><small>${escapeHtml(item.sub || 'App')}</small>`);
-            li.addEventListener('click', () => runSpot(item));
+            li.addEventListener('click', (e) => {
+                e.stopPropagation();
+                runSpot(item);
+            });
             li.addEventListener('pointermove', () => setSpotIndex(i));
             spotResults.appendChild(li);
         });
@@ -1425,6 +1729,188 @@ Some things you could ask about:
     spotlight.addEventListener('click', (e) => { if (e.target === spotlight) closeSpotlight(); });
 
     // ===================================================================
+    // MAC & LINUX TOUCHES: dock magnification, Control Center,
+    // Mission Control and the right-click menu
+    // ===================================================================
+
+    // Dock: icons grow under the pointer and push their neighbours aside
+    const dockEl = $('.dock');
+    if (finePointer && !reduceMotion) {
+        const dockItems = $$('.dock-item');
+        let dockFrame = 0;
+        const magnify = (x) => {
+            if (isPhone()) return;
+            const base = parseFloat(getComputedStyle(dockEl).getPropertyValue('--dock-icon')) || 50;
+            dockItems.forEach(item => {
+                if (!item.offsetParent) return;
+                const r = item.getBoundingClientRect();
+                const t = Math.max(0, 1 - Math.abs(x - (r.left + r.width / 2)) / (base * 2.6));
+                item.style.setProperty('--s', (base * (1 + 0.6 * t * t * (3 - 2 * t))).toFixed(1) + 'px');
+            });
+        };
+        dockEl.addEventListener('pointermove', (e) => {
+            cancelAnimationFrame(dockFrame);
+            dockFrame = requestAnimationFrame(() => magnify(e.clientX));
+        });
+        dockEl.addEventListener('pointerleave', () => {
+            cancelAnimationFrame(dockFrame);
+            dockItems.forEach(item => item.style.removeProperty('--s'));
+        });
+    }
+
+    // Control Center
+    const controlCenter = $('#controlCenter');
+    const ccBtn = $('#ccBtn');
+
+    function closeControlCenter() {
+        if (controlCenter.hidden) return;
+        controlCenter.hidden = true;
+        ccBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function syncControlCenter() {
+        const set = (key, on, label) => {
+            const tile = $(`.cc-tile[data-cc="${key}"]`);
+            if (!tile) return;
+            tile.setAttribute('aria-pressed', String(on));
+            tile.querySelector('small').textContent = label;
+        };
+        const dark = document.documentElement.dataset.theme === 'dark';
+        const moving = !document.body.classList.contains('field-paused');
+        set('theme', dark, dark ? 'On' : 'Off');
+        set('sound', !audioMuted, audioMuted ? 'Off' : 'On');
+        set('motion', moving, moving ? 'Moving' : 'Paused');
+    }
+
+    ccBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = controlCenter.hidden;
+        closeOsMenu();
+        controlCenter.hidden = !open;
+        ccBtn.setAttribute('aria-expanded', String(open));
+        if (open) controlCenter.querySelector('.cc-tile').focus({ preventScroll: true });
+    });
+
+    $$('.cc-tile[data-cc]').forEach(tile => {
+        tile.addEventListener('click', () => {
+            const key = tile.dataset.cc;
+            if (key === 'theme') setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+            else if (key === 'sound') setSound(audioMuted);
+            else if (key === 'motion') setMotion(document.body.classList.contains('field-paused'));
+            else if (key === 'mission') {
+                closeControlCenter();
+                setMission(true);
+            }
+            playChime('click');
+        });
+    });
+
+    // Mission Control: every open window, side by side
+    let missionTimer = null;
+
+    function setMission(on) {
+        clearTimeout(missionTimer);
+        const body = document.body;
+        if (!on) {
+            if (!body.classList.contains('mission')) return;
+            body.classList.remove('mission');
+            body.classList.add('mission-leaving');
+            Object.values(wins).forEach(w => { w.style.transform = ''; });
+            missionTimer = setTimeout(() => body.classList.remove('mission-leaving'), 420);
+            return;
+        }
+        if (isPhone()) return;
+        const list = visibleWins();
+        if (!list.length) {
+            notify({ app: 'about', title: 'No windows open', body: 'Open an app from the dock first.', timeout: 2200 });
+            return;
+        }
+        closeOsMenu();
+        closeControlCenter();
+        closeContextMenu();
+        // Switch on after the current click is done, so that same click doesn't close it again
+        missionTimer = setTimeout(() => {
+            body.classList.remove('mission-leaving');
+            body.classList.add('mission');
+            const top = menubarHeight() + 44;
+            const bottom = window.innerHeight - DOCK_SPACE - 8;
+            const left = 40;
+            const right = window.innerWidth - 40;
+            const n = list.length;
+            const cols = Math.min(n, Math.ceil(Math.sqrt(n * 1.5)));
+            const rows = Math.ceil(n / cols);
+            const cellW = (right - left) / cols;
+            const cellH = (bottom - top) / rows;
+            list.sort((a, b) => a.offsetLeft - b.offsetLeft).forEach((win, i) => {
+                const r = win.getBoundingClientRect();
+                const row = Math.floor(i / cols);
+                const inRow = row === rows - 1 ? n - row * cols : cols;
+                const col = (i % cols) + (cols - inRow) / 2;
+                const scale = Math.min((cellW - 32) / r.width, (cellH - 32) / r.height, 0.9);
+                const dx = left + cellW * (col + 0.5) - (r.left + r.width / 2);
+                const dy = top + cellH * (row + 0.5) - (r.top + r.height / 2);
+                win.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+            });
+        }, 0);
+    }
+
+    // Right-click on the desktop
+    const ctxMenu = $('#ctxMenu');
+
+    function closeContextMenu() {
+        ctxMenu.hidden = true;
+    }
+
+    function openContextMenu(x, y, items) {
+        ctxMenu.innerHTML = '';
+        items.forEach(item => {
+            if (item === '-') {
+                ctxMenu.appendChild(document.createElement('hr'));
+                return;
+            }
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('role', 'menuitem');
+            b.innerHTML = `<span>${escapeHtml(item.label)}</span>${item.kbd ? `<kbd>${escapeHtml(item.kbd)}</kbd>` : ''}`;
+            b.addEventListener('click', () => {
+                closeContextMenu();
+                item.run();
+            });
+            ctxMenu.appendChild(b);
+        });
+        ctxMenu.hidden = false;
+        ctxMenu.style.left = clamp(x, 4, window.innerWidth - ctxMenu.offsetWidth - 4) + 'px';
+        ctxMenu.style.top = clamp(y, 4, window.innerHeight - ctxMenu.offsetHeight - 4) + 'px';
+        ctxMenu.querySelector('button').focus({ preventScroll: true });
+    }
+
+    $('#desktop').addEventListener('contextmenu', (e) => {
+        if (isPhone() || e.target.closest('.win')) return;
+        e.preventDefault();
+        setMission(false);
+        const icon = e.target.closest('.desk-icon');
+        const dark = document.documentElement.dataset.theme === 'dark';
+        const moving = !document.body.classList.contains('field-paused');
+        const items = [];
+        if (icon) items.push({ label: `Open ${icon.querySelector('.desk-label').textContent}`, run: () => openApp(icon.dataset.open, { from: icon }) }, '-');
+        items.push(
+            { label: 'Ask Devan…', run: () => openApp('devan') },
+            { label: 'Open Terminal', run: () => openApp('terminal') },
+            { label: 'Search', kbd: '⌘K', run: openSpotlight },
+            '-',
+            { label: dark ? 'Use light appearance' : 'Use dark appearance', run: () => setTheme(dark ? 'light' : 'dark', true) },
+            { label: moving ? 'Pause wallpaper motion' : 'Resume wallpaper motion', run: () => setMotion(!moving) },
+            '-',
+            { label: 'Mission Control', kbd: 'F3', run: () => setMission(true) },
+            { label: 'Show desktop', run: ACTIONS['show-desktop'] },
+            { label: 'About Devansh OS', run: () => openApp('settings') }
+        );
+        openContextMenu(e.clientX, e.clientY, items);
+    });
+
+    window.addEventListener('blur', closeContextMenu);
+
+    // ===================================================================
     // KEYBOARD
     // ===================================================================
     document.addEventListener('keydown', (e) => {
@@ -1434,8 +1920,16 @@ Some things you could ask about:
             else closeSpotlight();
             return;
         }
+        if (e.key === 'F3' || (e.ctrlKey && e.key === 'ArrowUp' && !e.target.closest('input, textarea'))) {
+            e.preventDefault();
+            setMission(!document.body.classList.contains('mission'));
+            return;
+        }
         if (e.key !== 'Escape') return;
-        if (!lightbox.hidden) closeLightbox();
+        if (!ctxMenu.hidden) closeContextMenu();
+        else if (!controlCenter.hidden) { closeControlCenter(); $('#ccBtn').focus(); }
+        else if (document.body.classList.contains('mission')) setMission(false);
+        else if (!lightbox.hidden) closeLightbox();
         else if (!spotlight.hidden) closeSpotlight();
         else if (!osMenu.hidden) { closeOsMenu(); osMenuBtn.focus(); }
         else if (audienceSelector.classList.contains('open')) { setAudienceMenu(false); audienceBtn.focus(); }
@@ -1510,6 +2004,8 @@ Some things you could ask about:
     setInterval(tickClock, 15000);
 
     window.addEventListener('resize', () => {
+        setMission(false);
+        closeContextMenu();
         keepWindowsOnScreen();
         tickClock();
         syncState();

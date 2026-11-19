@@ -799,28 +799,43 @@ kbd {
     -webkit-backdrop-filter: blur(26px) saturate(170%);
     border: 1px solid var(--dock-line);
     box-shadow: var(--dock-shadow);
+    --dock-icon: 50px;
 }
 
+/* Icon size comes from --s, which script.js grows under the pointer (macOS magnification) */
 .dock-item {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: var(--s, var(--dock-icon));
+    height: var(--dock-icon);
+    transition: width 0.12s ease-out;
 }
 
 .dock-item .app-icon {
-    width: 50px;
-    height: 50px;
-    transition: transform 0.2s var(--ease-out);
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: var(--s, var(--dock-icon));
+    height: var(--s, var(--dock-icon));
+    border-radius: calc(var(--s, var(--dock-icon)) * 0.26);
+    transform: translateX(-50%);
+    transition: width 0.12s ease-out, height 0.12s ease-out;
 }
 
-.dock-item:hover .app-icon,
-.dock-item:focus-visible .app-icon {
-    transform: translateY(-8px) scale(1.14);
+.dock-item .app-icon svg {
+    width: 52%;
+    height: 52%;
+}
+
+.dock-item .app-icon .brand-mark {
+    width: 68%;
+    height: 68%;
 }
 
 .dock-item:active .app-icon {
-    transform: translateY(-4px) scale(1.04);
+    filter: brightness(0.82);
 }
 
 .dock-item::after {
@@ -841,7 +856,7 @@ kbd {
 
 .dock-tip {
     position: absolute;
-    bottom: calc(100% + 14px);
+    bottom: calc(var(--s, var(--dock-icon)) + 14px);
     padding: 4px 10px;
     border-radius: 7px;
     background: var(--tip-bg);
@@ -2581,10 +2596,8 @@ kbd {
         padding: 6px 7px;
     }
 
-    .dock-item .app-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 11px;
+    .dock {
+        --dock-icon: 44px;
     }
 
     .about {
@@ -2600,10 +2613,6 @@ kbd {
 
 /* Touch screens: no hover lift, and 16px inputs so iOS doesn't zoom in */
 @media (hover: none) {
-    .dock-item:hover .app-icon {
-        transform: none;
-    }
-
     .dock-tip {
         display: none;
     }
@@ -2792,14 +2801,12 @@ kbd {
         border-radius: 28px;
     }
 
-    .dock-item .app-icon {
-        width: 56px;
-        height: 56px;
-        border-radius: 15px;
+    .dock {
+        --dock-icon: 56px;
     }
 
-    .dock-item:hover .app-icon {
-        transform: none;
+    .dock-item .app-icon {
+        border-radius: 15px;
     }
 
     .dock-tip,
@@ -2883,5 +2890,178 @@ kbd {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===================================================================
+   MAC & LINUX TOUCHES
+   =================================================================== */
+
+/* Control Center (menu bar) */
+.cc {
+    position: fixed;
+    top: calc(var(--menubar-h) + 6px);
+    right: 8px;
+    z-index: 2600;
+    width: 320px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    border-radius: 20px;
+    background: var(--pop-bg);
+    backdrop-filter: blur(30px) saturate(170%);
+    -webkit-backdrop-filter: blur(30px) saturate(170%);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--pop-shadow);
+    animation: winOpen 0.18s var(--ease-out);
+}
+
+.cc[hidden] {
+    display: none;
+}
+
+.cc-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--cell-bg);
+    text-align: left;
+    transition: background var(--fast);
+}
+
+.cc-tile:hover {
+    background: var(--surface-hover);
+}
+
+.cc-tile b {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cc-tile small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-3);
+}
+
+.cc-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface-hover);
+    color: var(--text-2);
+    transition: background var(--fast), color var(--fast);
+}
+
+.cc-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.cc-tile[aria-pressed="true"] .cc-icon {
+    background: var(--accent);
+    color: #fff;
+}
+
+.cc-wide {
+    grid-column: 1 / -1;
+}
+
+.cc-wide .status-dot {
+    width: 10px;
+    height: 10px;
+    margin: 0 11px;
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+}
+
+/* Right-click menu */
+.ctx-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2600;
+}
+
+.ctx-menu[hidden] {
+    display: none;
+}
+
+/* Drag a window to an edge to snap it (Linux style) */
+.snap-preview {
+    position: fixed;
+    z-index: 99;
+    border-radius: var(--radius);
+    background: rgba(255, 91, 46, 0.1);
+    border: 2px solid rgba(255, 91, 46, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    pointer-events: none;
+    transition: left 0.18s var(--ease-out), top 0.18s var(--ease-out), width 0.18s var(--ease-out), height 0.18s var(--ease-out);
+}
+
+.snap-preview[hidden] {
+    display: none;
+}
+
+/* Smooth maximize and snap */
+.win.geom-anim {
+    transition: left 0.3s var(--ease-out), top 0.3s var(--ease-out), width 0.3s var(--ease-out), height 0.3s var(--ease-out) !important;
+}
+
+/* Mission Control: every open window at a glance */
+.mission-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 99;
+    background: rgba(20, 20, 28, 0.16);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+[data-theme="dark"] .mission-scrim {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+body.mission .mission-scrim {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.mission .win,
+body.mission-leaving .win {
+    transition: transform 0.4s var(--ease-out), box-shadow 0.2s ease;
+}
+
+body.mission .win {
+    cursor: pointer;
+    resize: none;
+}
+
+body.mission .win > * {
+    pointer-events: none;
+}
+
+body.mission .win:hover {
+    box-shadow: 0 0 0 3px var(--accent), var(--shadow-win);
+}
+
+@media (max-width: 900px), (max-height: 520px) {
+    .cc {
+        left: 8px;
+        right: 8px;
+        width: auto;
+        top: calc(var(--menubar-h) + env(safe-area-inset-top) + 4px);
     }
 }

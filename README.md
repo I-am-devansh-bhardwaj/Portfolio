@@ -18,6 +18,8 @@ The portfolio is a small operating system in the browser. Each part of my work i
 - **Devan**: ask anything, with answers tailored for a recruiter, engineer, founder or creator
 - **Terminal**: try `help`, `whoami`, `projects`, `ask what is orbnet`
 
+It borrows the best of macOS and Linux: dock magnification, windows that zoom out of their icons, a Control Center and Mission Control (**F3**); drag a window to a screen edge to snap it, right-click the desktop for a menu, and try `neofetch`, `cd`, `ls` and `man devansh` in the terminal.
+
 Press **⌘K / Ctrl+K** anywhere for Spotlight search. The desktop is light by default, with a dark mode in Settings → Appearance. On phones and tablets in portrait, the desktop becomes a home screen and apps open full screen; on desktop, each window's content adapts to the window's own size.
 
 ## Built with
