@@ -1,6 +1,6 @@
 # Devansh Bhardwaj — portfolio
 
-B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota), founder of [Orbnet](https://orbnet.in), and full-stack developer.
+B.Tech CSE student at GIT Jaipur (affiliated with RTU Kota), founder of [Orbnet](https://orbnet.in), freelance web developer and creator of [NextTool](https://www.nexttool.in/). Paid internship at Palarsoft, working on full-stack development.
 
 **Live:** https://i-am-devansh-bhardwaj.github.io/Portfolio/
 

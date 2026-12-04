@@ -18,7 +18,9 @@
     const KNOWLEDGE_BASE = {
         email: "devanshbhardwaj375@gmail.com",
 
-        about: `I'm a full-stack developer and a second-year B.Tech CSE student at Global Institute of Technology (GIT), Jaipur, affiliated to Rajasthan Technical University (RTU), Kota. In first year I started **Orbnet**, our internship platform for students. I did a paid three-month frontend internship at **Palarsoft Internet Pvt. Ltd.**, I build websites for clients, and I made **NextTool** on the side.
+        about: `I'm Devansh, a B.Tech Computer Science and Engineering student at Global Institute of Technology (GIT), Jaipur, affiliated with RTU Kota. I'm an entrepreneur and the founder of **Orbnet** (our internship platform for students), a freelance web developer, and the creator of **NextTool**.
+
+I also have industry experience from a paid internship at **Palarsoft Internet Pvt. Ltd.**, where I worked on full-stack development and real-world projects.
 
 Right now most of my spare time goes into data structures and algorithms in C++.`,
 
@@ -33,7 +35,7 @@ Right now most of my spare time goes into data structures and algorithms in C++.
 
 Why I started it: in first year I watched classmates who wanted real experience struggle to find internships that taught them anything. Orbnet connects them with startups that need the help.`,
 
-        palarsoft: `**Palarsoft Internet Pvt. Ltd.**: frontend developer intern, April to June 2026. Paid and remote.
+        palarsoft: `**Palarsoft Internet Pvt. Ltd.**: paid internship, April to June 2026, remote. I worked on full-stack development and real-world projects.
 
 - Worked on the company website, [palarsoft.online](https://palarsoft.online/).
 - Built responsive multi-page blog sites for clients with HTML, CSS, JavaScript and Bootstrap.
@@ -117,7 +119,7 @@ A few more are on the way. Screenshots go up here once they're live.`,
 
         certificate: `**Internship certificate, Palarsoft Internet Pvt. Ltd.**
 
-Frontend developer intern, three-month paid programme. The certificate is recognised under the Ministry of Corporate Affairs (MCA), Government of India.
+A three-month paid internship, done remotely. The certificate is recognised under the Ministry of Corporate Affairs (MCA), Government of India.
 
 You can view the full-resolution copy and download it right here.`,
 
@@ -155,8 +157,8 @@ I'm open to full-stack roles, internships and collaborations.`,
 
         resume: `The short version:
 
-- **Education:** B.Tech CSE, second year, Global Institute of Technology (GIT), Jaipur, affiliated to RTU Kota
-- **Experience:** paid frontend developer intern, Palarsoft Internet Pvt. Ltd. (MCA-recognised certificate)
+- **Education:** B.Tech CSE, second year, Global Institute of Technology (GIT), Jaipur, affiliated with RTU Kota
+- **Experience:** paid internship at Palarsoft Internet Pvt. Ltd., full-stack development on real projects (MCA-recognised certificate)
 - **Startup:** founder and developer, Orbnet ([orbnet.in](https://orbnet.in)), a registered MSME (UDYAM-RJ-17-0709210)
 - **Client work:** Avichal Techno Labs and Vidhyasthali Library (live); Shree Falodi Finpro and a café site (in progress)
 - **Personal project:** NextTool ([nexttool.in](https://www.nexttool.in/))
@@ -172,7 +174,7 @@ Ask me anything about his work and I'll answer in his voice: his startup Orbnet,
 
 Every answer is written by Devansh himself, so what you read is exactly what he'd tell you.`,
 
-        overview: `I'm a full-stack developer and a second-year B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota). I run Orbnet ([orbnet.in](https://orbnet.in)), build websites for clients like [avichaltechnolabs.com](https://avichaltechnolabs.com/) and [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/), made [NextTool](https://www.nexttool.in/), and did a paid frontend internship at Palarsoft.
+        overview: `I'm Devansh, a B.Tech CSE student at GIT Jaipur (affiliated with RTU Kota). I'm the founder of Orbnet ([orbnet.in](https://orbnet.in)), a freelance web developer for clients like [avichaltechnolabs.com](https://avichaltechnolabs.com/) and [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/), and the creator of [NextTool](https://www.nexttool.in/). I also did a paid internship at Palarsoft, where I worked on full-stack development.
 
 Some things you could ask about:
 
@@ -200,7 +202,7 @@ Some things you could ask about:
         { id: 'creative', terms: [[3, 'algorithm soft', 'youtube', 'yt', 'channel'], [2, 'videos?', 'creative']] },
         { id: 'hackathon', terms: [[3, 'hackathons?', 'paradise'], [2, 'organi[sz](er|ing|e|ed)', 'leadership', 'events?', 'prizes?', 'sponsors?', 'competition'], [1, 'lead']] },
         { id: 'orbnet', terms: [[3, 'orbnet', 'msme', 'udyam', 'registered company', 'company registration'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*']] },
-        { id: 'palarsoft', terms: [[3, 'palarsoft'], [2, 'internships?', 'intern', 'experience', 'jobs?', 'career', 'employment'], [1, 'professional', 'company']] },
+        { id: 'palarsoft', terms: [[6, 'palarsoft'], [2, 'internships?', 'intern', 'experience', 'jobs?', 'career', 'employment'], [1, 'professional', 'company']] },
         { id: 'contact', terms: [[3, 'contact', 'hire', 'hiring', 'email', 'linkedin', 'github', 'get in touch'], [2, 'reach', 'collaborat\\w*', 'message', 'available', 'repos?']] },
         { id: 'resume', terms: [[3, 'resume', 'cv']] },
         { id: 'skills', terms: [[3, 'skills?', 'stack', 'full ?stack', 'back ?end', 'node(\\.?js)?', 'express', 'heygen', 'davinci', 'canva', 'prompt engineering', 'c\\+\\+', 'dsa', 'javascript', 'html', 'css', 'bootstrap', 'mongo(db)?', 'data structures'], [2, 'tech(nical|nologies|nology)?', 'languages?', 'algorithms?', 'coding', 'programming', 'tools']] },
