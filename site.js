@@ -13,6 +13,7 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const brain = window.DevanBrain;
+    let sheetEl = null;
 
     // ===================================================================
     // CLOCK: always Jaipur time, wherever the visitor is
@@ -63,27 +64,70 @@
     // ===================================================================
     const blobs = $$('.blob');
     const shapes = $('.hero-shapes');
-    if (finePointer && !reduceMotion) {
-        let frame = 0;
-        window.addEventListener('pointermove', (e) => {
-            cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(() => {
-                if (shapes && window.scrollY < window.innerHeight) {
-                    shapes.style.setProperty('--px', (e.clientX / window.innerWidth - 0.5).toFixed(3));
-                    shapes.style.setProperty('--py', (e.clientY / window.innerHeight - 0.5).toFixed(3));
-                }
-                blobs.forEach(blob => {
-                    const r = blob.getBoundingClientRect();
-                    const dx = e.clientX - (r.left + r.width / 2);
-                    const dy = e.clientY - (r.top + r.height / 2);
-                    const dist = Math.hypot(dx, dy);
-                    const pull = Math.max(0, 1 - dist / 380) * 0.16;
-                    blob.style.setProperty('--mx', (dx * pull).toFixed(1) + 'px');
-                    blob.style.setProperty('--my', (dy * pull).toFixed(1) + 'px');
-                });
+    let frame = 0;
+    function drift(x, y, reach) {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+            if (shapes && window.scrollY < window.innerHeight) {
+                shapes.style.setProperty('--px', (x / window.innerWidth - 0.5).toFixed(3));
+                shapes.style.setProperty('--py', (y / window.innerHeight - 0.5).toFixed(3));
+            }
+            blobs.forEach(blob => {
+                const r = blob.getBoundingClientRect();
+                const dx = x - (r.left + r.width / 2);
+                const dy = y - (r.top + r.height / 2);
+                const pull = Math.max(0, 1 - Math.hypot(dx, dy) / reach) * 0.16;
+                blob.style.setProperty('--mx', (dx * pull).toFixed(1) + 'px');
+                blob.style.setProperty('--my', (dy * pull).toFixed(1) + 'px');
             });
-        }, { passive: true });
+        });
     }
+    function rest() {
+        cancelAnimationFrame(frame);
+        blobs.forEach(blob => { blob.style.setProperty('--mx', '0px'); blob.style.setProperty('--my', '0px'); });
+    }
+    if (!reduceMotion) {
+        if (finePointer) {
+            window.addEventListener('pointermove', (e) => drift(e.clientX, e.clientY, 380), { passive: true });
+        }
+        // a finger on the hero pulls the tiles and shapes too
+        const hero = $('.hero');
+        if (hero) {
+            const onTouch = (e) => { const t = e.touches[0]; if (t) drift(t.clientX, t.clientY, 260); };
+            hero.addEventListener('touchstart', onTouch, { passive: true });
+            hero.addEventListener('touchmove', onTouch, { passive: true });
+            hero.addEventListener('touchend', rest, { passive: true });
+            hero.addEventListener('touchcancel', rest, { passive: true });
+        }
+        // without a mouse, the hero shapes drift as the page scrolls
+        if (!finePointer && shapes) {
+            window.addEventListener('scroll', () => {
+                const t = Math.min(1, window.scrollY / window.innerHeight);
+                shapes.style.setProperty('--py', (t * 0.9).toFixed(3));
+                shapes.style.setProperty('--px', (Math.sin(t * 3) * 0.25).toFixed(3));
+            }, { passive: true });
+        }
+    }
+
+    // ===================================================================
+    // TOUCH: a tap gets the same little animation a mouse hover gets
+    // ===================================================================
+    const TAP = '.blob, .blob:not(.blob-photo), .btn, .btn.dark, .contact-links a, .devan-fab, .filter, .group-head, .icon-btn, .marquee, .msme, .nav-drop, .nav-drop > a, .nav-menu a, .pill-nav > a, .reply-chip, .sheet-close, .sheet-links li > a, .social-btn, .social-btn.ig, .social-btn.li, .starters button, .timeline li, .video, .work-card';
+    const tapTimers = new Map();
+    let tapped = [];
+    const tapOff = (el, delay) => tapTimers.set(el, setTimeout(() => el.classList.remove('tap'), delay));
+    document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse') return;
+        tapped.forEach(el => tapOff(el, 0));
+        tapped = [];
+        for (let el = e.target.closest(TAP); el; el = el.parentElement && el.parentElement.closest(TAP)) {
+            clearTimeout(tapTimers.get(el));
+            el.classList.add('tap');
+            tapped.push(el);
+        }
+    }, { passive: true });
+    document.addEventListener('pointerup', () => { tapped.forEach(el => tapOff(el, 450)); tapped = []; }, { passive: true });
+    document.addEventListener('pointercancel', () => { tapped.forEach(el => tapOff(el, 250)); tapped = []; }, { passive: true });
 
     // ===================================================================
     // WORK FILTERS
@@ -113,9 +157,60 @@
     filters.forEach(f => f.addEventListener('click', () => setFilter(f.dataset.filter)));
 
     // ===================================================================
+    // DESKTOP NAV: a soft pill slides to the item under the mouse
+    // ===================================================================
+    const pill = $('.pill-nav');
+    const glide = $('.nav-glide');
+    if (pill && glide) {
+        $$('.pill-nav > a, .nav-drop > a').forEach(a => {
+            a.addEventListener('mouseenter', () => {
+                const p = pill.getBoundingClientRect();
+                const r = a.getBoundingClientRect();
+                glide.style.left = (r.left - p.left) + 'px';
+                glide.style.width = r.width + 'px';
+                glide.classList.add('on');
+            });
+        });
+        pill.addEventListener('mouseleave', () => glide.classList.remove('on'));
+    }
+
+    // PHONES: the Menu button steps aside while reading down, returns on scroll up
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (window.innerWidth > 860 || (sheetEl && sheetEl.classList.contains('open'))) {
+            pill.classList.remove('nav-away');
+            lastY = y;
+            return;
+        }
+        if (y - lastY > 8 && y > 200) pill.classList.add('nav-away');
+        else if (lastY - y > 8 || y < 200) pill.classList.remove('nav-away');
+        if (Math.abs(y - lastY) > 8) lastY = y;
+    }, { passive: true });
+
+    // ===================================================================
+    // OLDER VIDEOS: arrows scroll the row; swipe works on its own
+    // ===================================================================
+    const olderRow = $('.older-row');
+    if (olderRow) {
+        const btns = $$('[data-older]');
+        const syncOlder = () => {
+            const max = olderRow.scrollWidth - olderRow.clientWidth - 2;
+            btns.forEach(b => { b.disabled = b.dataset.older === '-1' ? olderRow.scrollLeft <= 2 : olderRow.scrollLeft >= max; });
+        };
+        btns.forEach(b => b.addEventListener('click', () => {
+            olderRow.scrollBy({ left: +b.dataset.older * olderRow.clientWidth * 0.9, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }));
+        olderRow.addEventListener('scroll', syncOlder, { passive: true });
+        window.addEventListener('resize', syncOlder);
+        syncOlder();
+    }
+
+    // ===================================================================
     // MENU (tablets and phones) & WORK GROUP LINKS
     // ===================================================================
     const sheet = $('#navSheet');
+    sheetEl = sheet;
     const navToggle = $('.nav-toggle');
 
     function openSheet() {

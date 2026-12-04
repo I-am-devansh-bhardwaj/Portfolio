@@ -146,7 +146,8 @@ code {
     transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.2s, border-radius 0.3s var(--ease);
 }
 
-.btn:hover {
+.btn:hover,
+.btn.tap {
     transform: translateY(-2px);
 }
 
@@ -161,7 +162,8 @@ code {
     box-shadow: 0 10px 24px rgba(17, 17, 30, 0.18);
 }
 
-.btn.dark:hover {
+.btn.dark:hover,
+.btn.dark.tap {
     box-shadow: 0 16px 32px rgba(17, 17, 30, 0.24);
 }
 
@@ -279,7 +281,9 @@ code {
 }
 
 .pill-nav > a:hover,
-.nav-drop > a:hover {
+.nav-drop > a:hover,
+.pill-nav > a.tap,
+.nav-drop > a.tap {
     color: var(--ink);
 }
 
@@ -394,7 +398,8 @@ code {
 }
 
 .blob:hover,
-.blob:focus-visible {
+.blob:focus-visible,
+.blob.tap {
     --r: 0deg !important;
     --lift: -10px;
     --scale: 1.06;
@@ -417,7 +422,8 @@ code {
 }
 
 .blob:hover .blob-tip,
-.blob:focus-visible .blob-tip {
+.blob:focus-visible .blob-tip,
+.blob.tap .blob-tip {
     opacity: 1;
     transform: translate(-50%, 0);
 }
@@ -546,7 +552,9 @@ code {
 .sep-3 { fill: var(--g-red); }
 
 .marquee:hover .marquee-track,
-.marquee:hover .sep {
+.marquee:hover .sep,
+.marquee.tap .marquee-track,
+.marquee.tap .sep {
     animation-play-state: paused;
 }
 
@@ -617,7 +625,8 @@ code {
     scroll-margin-top: 90px;
 }
 
-.work-card:hover {
+.work-card:hover,
+.work-card.tap {
     transform: translateY(-6px);
     box-shadow: var(--shadow-lift);
 }
@@ -649,7 +658,8 @@ code {
     object-position: center 6%;
 }
 
-.work-card:hover .work-shot img {
+.work-card:hover .work-shot img,
+.work-card.tap .work-shot img {
     transform: scale(1.035);
 }
 
@@ -860,7 +870,8 @@ code {
     transition: background 0.25s;
 }
 
-.timeline li:hover {
+.timeline li:hover,
+.timeline li.tap {
     background: rgba(255, 255, 255, 0.5);
 }
 
@@ -919,7 +930,8 @@ code {
     transition: transform 0.6s var(--ease);
 }
 
-.video:hover .video-thumb img {
+.video:hover .video-thumb img,
+.video.tap .video-thumb img {
     transform: scale(1.05);
 }
 
@@ -1046,7 +1058,8 @@ code {
     transition: background 0.2s, color 0.2s;
 }
 
-.contact-links a:hover {
+.contact-links a:hover,
+.contact-links a.tap {
     background: var(--ink);
     color: #fff;
 }
@@ -1088,7 +1101,8 @@ code {
     transition: transform 0.3s var(--spring), opacity 0.2s;
 }
 
-.devan-fab:hover {
+.devan-fab:hover,
+.devan-fab.tap {
     transform: translateY(-3px) scale(1.02);
 }
 
@@ -1198,7 +1212,8 @@ code {
     color: var(--ink-2);
 }
 
-.icon-btn:hover {
+.icon-btn:hover,
+.icon-btn.tap {
     background: rgba(17, 17, 30, 0.06);
 }
 
@@ -1245,7 +1260,9 @@ code {
 }
 
 .starters button:hover,
-.reply-chip:hover {
+.reply-chip:hover,
+.starters button.tap,
+.reply-chip.tap {
     background: var(--ink);
     color: #fff;
 }
@@ -1736,7 +1753,8 @@ code {
 }
 
 .blob:not(.blob-photo):hover .blob-body,
-.blob:not(.blob-photo):focus-visible .blob-body {
+.blob:not(.blob-photo):focus-visible .blob-body,
+.blob:not(.blob-photo).tap .blob-body {
     background: var(--hc);
     color: #fff;
 }
@@ -1781,7 +1799,8 @@ code {
     transition: background 0.2s, border-color 0.2s, color 0.2s, border-radius 0.35s var(--spring), padding 0.3s var(--ease);
 }
 
-.filter:hover {
+.filter:hover,
+.filter.tap {
     background: #fff;
 }
 
@@ -1896,7 +1915,8 @@ code {
     transition: transform 0.6s var(--spring);
 }
 
-.group-head:hover .toon {
+.group-head:hover .toon,
+.group-head.tap .toon {
     transform: rotate(5deg) translateY(-6px) scale(1.06);
 }
 
@@ -1933,7 +1953,8 @@ code {
     transition: transform 0.4s var(--spring);
 }
 
-.work-card:hover .sticker {
+.work-card:hover .sticker,
+.work-card.tap .sticker {
     transform: rotate(2deg) scale(1.06);
 }
 
@@ -2084,7 +2105,8 @@ code {
     transition: background 0.2s, border-radius 0.35s var(--spring);
 }
 
-.msme:hover {
+.msme:hover,
+.msme.tap {
     background: #ceead6;
     border-radius: 22px;
 }
@@ -2198,7 +2220,8 @@ code {
 }
 
 .nav-drop:hover .caret,
-.nav-drop:focus-within .caret {
+.nav-drop:focus-within .caret,
+.nav-drop.tap .caret {
     transform: rotate(180deg);
 }
 
@@ -2229,7 +2252,8 @@ code {
 }
 
 .nav-drop:hover .nav-menu,
-.nav-drop:focus-within .nav-menu {
+.nav-drop:focus-within .nav-menu,
+.nav-drop.tap .nav-menu {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -2274,12 +2298,14 @@ code {
 }
 
 .nav-menu a:hover,
-.nav-menu a:focus-visible {
+.nav-menu a:focus-visible,
+.nav-menu a.tap {
     background: var(--bg);
 }
 
 .nav-menu a:hover b,
-.nav-menu a:focus-visible b {
+.nav-menu a:focus-visible b,
+.nav-menu a.tap b {
     border-radius: 50%;
     transform: rotate(-8deg);
 }
@@ -2440,7 +2466,8 @@ html.sheet-open {
     transition: border-radius 0.3s var(--spring), transform 0.3s var(--spring);
 }
 
-.sheet-close:hover {
+.sheet-close:hover,
+.sheet-close.tap {
     border-radius: 14px;
     transform: rotate(90deg);
 }
@@ -2492,7 +2519,8 @@ html.sheet-open {
 }
 
 .sheet-links li > a:hover svg,
-.sheet-links li > a.active svg {
+.sheet-links li > a.active svg,
+.sheet-links li > a.tap svg {
     transform: rotate(60deg) scale(1.12);
 }
 
@@ -2610,24 +2638,221 @@ html.sheet-open {
 }
 
 .social-btn:hover,
-.social-btn:focus-visible {
+.social-btn:focus-visible,
+.social-btn.tap {
     border-radius: 13px;
     color: #fff;
     transform: translateY(-2px);
 }
 
 .social-btn.li:hover,
-.social-btn.li:focus-visible {
+.social-btn.li:focus-visible,
+.social-btn.li.tap {
     background: #0a66c2;
 }
 
 .social-btn.ig:hover,
-.social-btn.ig:focus-visible {
+.social-btn.ig:focus-visible,
+.social-btn.ig.tap {
     background: var(--g-red);
 }
 
 @media (prefers-reduced-motion: reduce) {
     .toon-shot .calc {
         animation: none;
+    }
+}
+
+/* ===================================================================
+   OLDER VIDEOS (swipe on phones, arrows on desktop)
+   =================================================================== */
+
+.older {
+    margin-top: 46px;
+}
+
+.older-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.older-head .label {
+    margin: 0;
+}
+
+.older-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.older-btn {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--line), 0 8px 20px rgba(40, 44, 80, 0.06);
+    cursor: pointer;
+    transition: border-radius 0.3s var(--spring), background 0.2s, color 0.2s, transform 0.25s var(--ease), opacity 0.2s;
+}
+
+.older-btn:hover,
+.older-btn.tap {
+    border-radius: 14px;
+    background: var(--ink);
+    color: #fff;
+}
+
+.older-btn:active {
+    transform: scale(0.92);
+}
+
+.older-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.older-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.older-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 3 * 18px) / 4);
+    gap: 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 4px 2px 14px;
+    scrollbar-width: none;
+}
+
+.older-row::-webkit-scrollbar {
+    display: none;
+}
+
+.older-row .video {
+    scroll-snap-align: start;
+    gap: 8px;
+}
+
+.video-when {
+    margin-top: 2px;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.older-row .video-title {
+    font-size: 14px;
+}
+
+@media (max-width: 860px) {
+    .older-row {
+        grid-auto-columns: 42%;
+    }
+}
+
+@media (max-width: 600px) {
+    .older-row {
+        grid-auto-columns: 74%;
+        margin: 0 calc(var(--pad) * -1);
+        padding-left: var(--pad);
+        padding-right: var(--pad);
+        scroll-padding-left: var(--pad);
+    }
+
+    .older-nav {
+        display: none;
+    }
+}
+
+/* ===================================================================
+   DESKTOP NAV: a soft pill slides under the item the mouse is on
+   =================================================================== */
+
+.pill-nav {
+    isolation: isolate;
+}
+
+.nav-glide {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 0;
+    height: calc(100% - 10px);
+    border-radius: 999px;
+    background: var(--bg-deep);
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: left 0.45s var(--spring), width 0.45s var(--spring), opacity 0.25s;
+}
+
+.nav-glide.on {
+    opacity: 1;
+}
+
+@media (max-width: 1080px) {
+    .nav-glide {
+        display: none;
+    }
+}
+
+/* ===================================================================
+   PHONES: the Menu button sits at the top right, hides while you
+   read down the page and comes back when you scroll up
+   =================================================================== */
+
+@media (max-width: 860px) {
+    .top {
+        grid-template-columns: 1fr;
+    }
+
+    .top-meta {
+        grid-column: 1;
+        justify-self: start;
+        align-items: flex-start;
+        text-align: left;
+        padding-top: 8px;
+    }
+
+    .pill-nav,
+    .pill-nav.nav-away {
+        top: calc(14px + env(safe-area-inset-top));
+        bottom: auto;
+        left: auto;
+        right: 14px;
+        transform: none;
+        transition: transform 0.4s var(--ease), opacity 0.3s;
+    }
+
+    .pill-nav.nav-away {
+        transform: translateY(calc(-100% - 30px));
+        opacity: 0;
+    }
+
+    .sheet-card {
+        top: calc(12px + env(safe-area-inset-top));
+        bottom: auto;
+        transform: translateY(calc(-100% - 40px));
+    }
+
+    .foot {
+        padding-bottom: calc(90px + env(safe-area-inset-bottom));
     }
 }
