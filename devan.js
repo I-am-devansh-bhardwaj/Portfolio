@@ -18,7 +18,7 @@
     const KNOWLEDGE_BASE = {
         email: "devanshbhardwaj375@gmail.com",
 
-        about: `I'm a full-stack developer and a second-year B.Tech CSE student at Global Institute of Technology (GIT), Jaipur, affiliated to Rajasthan Technical University (RTU), Kota. In first year I started **Orbnet**, our internship platform for students, and Avichal Techno Labs became our first paying partner. I did a paid three-month frontend internship at **Palarsoft Internet Pvt. Ltd.**, I build websites for clients, and I made **NextTool** on the side.
+        about: `I'm a full-stack developer and a second-year B.Tech CSE student at Global Institute of Technology (GIT), Jaipur, affiliated to Rajasthan Technical University (RTU), Kota. In first year I started **Orbnet**, our internship platform for students. I did a paid three-month frontend internship at **Palarsoft Internet Pvt. Ltd.**, I build websites for clients, and I made **NextTool** on the side.
 
 Right now most of my spare time goes into data structures and algorithms in C++.`,
 
@@ -26,7 +26,6 @@ Right now most of my spare time goes into data structures and algorithms in C++.
 
 - An internship discovery platform for students that also helps early-stage startups find talent.
 - It tracks the career pages of 80+ companies and brings every internship, trainee and entry-level role into one list, refreshed every 6 hours.
-- Avichal Techno Labs signed on as our first paying partner.
 - Orbnet is a registered MSME. Udyam number: UDYAM-RJ-17-0709210.
 - I run it end to end: building the front end and back end, deploying it, onboarding users and running the Google Ads campaigns.
 - Organised **Hackathon Paradise**, a 12-hour online hackathon with a ₹10K prize pool.
@@ -51,9 +50,7 @@ It's still in progress and it's a client's site, so I don't link to it here.`,
 
         avichal: `**Avichal Techno Labs**: client project. [avichaltechnolabs.com](https://avichaltechnolabs.com/)
 
-Avichal Techno Labs is an IT solutions and digital marketing company in Jaipur. We handle their website ourselves, start to finish, including the 3D lotus that opens the home page.
-
-They were also Orbnet's first paying partner.`,
+Avichal Techno Labs is an IT solutions and digital marketing company in Jaipur. We handle their website ourselves, start to finish, including the 3D lotus that opens the home page.`,
 
         library: `**Vidhyasthali Library**: client project. [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
 
@@ -179,7 +176,7 @@ Every answer is written by Devansh himself, so what you read is exactly what he'
 
 Some things you could ask about:
 
-- how Orbnet got its first paying partner
+- how Orbnet finds internships for students
 - what I shipped at Palarsoft
 - where I'm at with C++ and DSA
 - how to get in touch`
@@ -202,7 +199,7 @@ Some things you could ask about:
         { id: 'inprogress', terms: [[4, 'cafe', 'café', 'in progress', 'work in progress', 'upcoming', 'pipeline'], [3, 'working on', 'currently building', 'right now', 'cooking']] },
         { id: 'creative', terms: [[3, 'algorithm soft', 'youtube', 'yt', 'channel'], [2, 'videos?', 'creative']] },
         { id: 'hackathon', terms: [[3, 'hackathons?', 'paradise'], [2, 'organi[sz](er|ing|e|ed)', 'leadership', 'events?', 'prizes?', 'sponsors?', 'competition'], [1, 'lead']] },
-        { id: 'orbnet', terms: [[3, 'orbnet', 'msme', 'udyam', 'registered company', 'company registration'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*', 'partner']] },
+        { id: 'orbnet', terms: [[3, 'orbnet', 'msme', 'udyam', 'registered company', 'company registration'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*']] },
         { id: 'palarsoft', terms: [[3, 'palarsoft'], [2, 'internships?', 'intern', 'experience', 'jobs?', 'career', 'employment'], [1, 'professional', 'company']] },
         { id: 'contact', terms: [[3, 'contact', 'hire', 'hiring', 'email', 'linkedin', 'github', 'get in touch'], [2, 'reach', 'collaborat\\w*', 'message', 'available', 'repos?']] },
         { id: 'resume', terms: [[3, 'resume', 'cv']] },
@@ -241,7 +238,7 @@ Some things you could ask about:
     // ===================================================================
     const PERSPECTIVE_NOTES = {
         Engineer: "> From the engineering side: semantic HTML and CSS that stays maintainable, plain JavaScript where a framework isn't needed, Node.js and Express with MongoDB on the back end, and getting time and space complexity right in C++.",
-        Founder: "> From the founder side: ship early, listen to users, and land real partners. Avichal Techno Labs was the first. The rest follows from that.",
+        Founder: "> From the founder side: ship early, listen to users, and fix what they actually run into.",
         Creator: "> From the creator side: I also run Algorithm Soft, a YouTube channel where I make educational programming videos."
     };
 
