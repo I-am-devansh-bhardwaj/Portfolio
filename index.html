@@ -31,7 +31,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="site.css?v=4">
+    <link rel="stylesheet" href="site.css?v=5">
 </head>
 
 <body>
@@ -115,21 +115,95 @@
     <path d="M70 95 q8 8 16 0" fill="none"/>
     <ellipse cx="54" cy="94" rx="6" ry="4" fill="#ffb4a8" stroke="none"/><ellipse cx="102" cy="94" rx="6" ry="4" fill="#ffb4a8" stroke="none"/>
     </g></symbol>
+    <symbol id="toon-tee" viewBox="0 0 160 160"><g stroke="#17171f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M80 41 v-7 c0 -6 10 -7 10 -15 a10 10 0 0 0 -20 0" fill="none"/>
+    <path d="M116 46 C128 40 134 30 136 22" fill="none" stroke-width="2.4"/>
+    <path d="M129 8 l17 4.5 -3.6 17 -10.5 4.2 -8.4 -7.4 z" fill="#34A853"/>
+    <circle cx="134.5" cy="14.5" r="2.4" fill="#fff"/>
+    <path d="M62 41 L38 49 L16 74 L35 89 L46 78 V142 H114 V78 L125 89 L144 74 L122 49 L98 41 C93 54 67 54 62 41 Z" fill="#4285F4"/>
+    <path d="M46 102 H114 V116 H46 Z" fill="#FBBC04"/>
+    <path d="M24 66 L42 82 M136 66 L118 82" fill="none" stroke-width="2.6"/>
+    <path d="M67 44 C73 51 87 51 93 44" fill="none" stroke="#fff" stroke-width="2.6" opacity=".55"/>
+    <circle cx="68" cy="76" r="4.6" fill="#17171f" stroke="none"/><circle cx="92" cy="76" r="4.6" fill="#17171f" stroke="none"/>
+    <circle cx="69.6" cy="74.4" r="1.4" fill="#fff" stroke="none"/><circle cx="93.6" cy="74.4" r="1.4" fill="#fff" stroke="none"/>
+    <path d="M74 86 q6 6 12 0" fill="none"/>
+    <ellipse cx="59" cy="85" rx="6" ry="4" fill="#ffb4a8" stroke="none"/><ellipse cx="101" cy="85" rx="6" ry="4" fill="#ffb4a8" stroke="none"/>
+    </g></symbol>
     </svg>
 
     <!-- ============================== HEADER ============================== -->
     <header class="top">
         <a class="top-name mono" href="#top">Devansh Bhardwaj</a>
         <nav class="pill-nav" aria-label="Sections">
-            <a href="#work" data-nav="work">Work</a>
+            <div class="nav-drop">
+                <a href="#work" data-nav="work">Work<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></a>
+                <div class="nav-menu">
+                    <p class="mono">Work, by group</p>
+                    <a href="#group-platform" data-group-link style="--c:var(--g-blue); --on:#fff"><b>01</b>Our platform<span>2</span></a>
+                    <a href="#group-client" data-group-link style="--c:var(--g-green); --on:#fff"><b>02</b>Client projects<span>2</span></a>
+                    <a href="#group-personal" data-group-link style="--c:var(--g-yellow); --on:#17171f"><b>03</b>Personal<span>1</span></a>
+                    <a href="#group-progress" data-group-link style="--c:var(--g-red); --on:#fff"><b>04</b>In progress<span>3</span></a>
+                    <a href="#group-internship" data-group-link style="--c:var(--g-blue); --on:#fff"><b>05</b>Internship<span>2</span></a>
+                </div>
+            </div>
             <a href="#about" data-nav="about">About</a>
+            <a href="#experience" data-nav="experience">Experience</a>
+            <a href="#youtube" data-nav="youtube">YouTube</a>
+            <a href="#skills" data-nav="skills">Skills</a>
             <a href="#contact" data-nav="contact">Contact</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navSheet">
+                <span class="nav-now" aria-hidden="true"></span>
+                <span class="nav-toggle-text">Menu</span>
+                <span class="burger" aria-hidden="true"><i></i><i></i></span>
+            </button>
         </nav>
         <div class="top-meta mono">
             <span>Jaipur, IN · <time id="localTime">--:--</time></span>
             <span class="top-status"><i class="pulse"></i>Available for work</span>
         </div>
     </header>
+
+    <!-- Menu for tablets and phones -->
+    <div class="nav-sheet" id="navSheet" inert>
+        <div class="sheet-scrim" data-sheet-close></div>
+        <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Jump to a section">
+            <div class="sheet-head">
+                <p class="mono">Jump to</p>
+                <button class="sheet-close" type="button" data-sheet-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <ol class="sheet-links">
+                <li style="--c:var(--g-blue)">
+                    <a href="#work" data-nav="work"><span class="mono">01</span><span class="nm">Work</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shape-cookie"/></svg></a>
+                    <div class="sheet-groups">
+                        <a href="#group-platform" data-group-link style="--c:var(--g-blue); --on:#fff">Our platform</a>
+                        <a href="#group-client" data-group-link style="--c:var(--g-green); --on:#fff">Client projects</a>
+                        <a href="#group-personal" data-group-link style="--c:var(--g-yellow); --on:#17171f">Personal</a>
+                        <a href="#group-progress" data-group-link style="--c:var(--g-red); --on:#fff">In progress</a>
+                        <a href="#group-internship" data-group-link style="--c:var(--g-blue); --on:#fff">Internship</a>
+                    </div>
+                </li>
+                <li style="--c:var(--g-yellow)">
+                    <a href="#about" data-nav="about"><span class="mono">02</span><span class="nm">About</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shape-flower"/></svg></a>
+                </li>
+                <li style="--c:var(--g-green)">
+                    <a href="#experience" data-nav="experience"><span class="mono">03</span><span class="nm">Experience</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shape-clover"/></svg></a>
+                </li>
+                <li style="--c:var(--g-red)">
+                    <a href="#youtube" data-nav="youtube"><span class="mono">04</span><span class="nm">YouTube</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shape-pill"/></svg></a>
+                </li>
+                <li style="--c:var(--g-blue)">
+                    <a href="#skills" data-nav="skills"><span class="mono">05</span><span class="nm">Skills</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shape-arch"/></svg></a>
+                </li>
+                <li style="--c:var(--g-green)">
+                    <a href="#contact" data-nav="contact"><span class="mono">06</span><span class="nm">Contact</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shape-cookie"/></svg></a>
+                </li>
+            </ol>
+            <div class="sheet-foot">
+                <span class="top-status mono"><i class="pulse"></i>Available for work</span>
+                <a class="btn dark small" href="#contact">Say hi <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </div>
 
     <main id="top">
         <!-- ============================== HERO ============================== -->
@@ -219,17 +293,17 @@
         <!-- ============================== WORK ============================== -->
         <section class="section" id="work">
             <div class="section-head reveal">
-                <p class="mono label">Work · 9 projects</p>
+                <p class="mono label">Work · 10 projects</p>
                 <h2>Things I've <span class="serif mark">shipped.</span></h2>
                 <p class="section-note">Sorted by what each one is: our own platform, client sites, my side project, what's still cooking, and my internship.</p>
             </div>
 
             <div class="filters reveal" role="group" aria-label="Show only">
-                <button type="button" class="filter on" data-filter="all" aria-pressed="true"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>All <span>9</span></button>
+                <button type="button" class="filter on" data-filter="all" aria-pressed="true"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>All <span>10</span></button>
                 <button type="button" class="filter" data-filter="platform" aria-pressed="false"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Our platform <span>2</span></button>
                 <button type="button" class="filter" data-filter="client" aria-pressed="false"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Client projects <span>2</span></button>
                 <button type="button" class="filter" data-filter="personal" aria-pressed="false"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Personal <span>1</span></button>
-                <button type="button" class="filter" data-filter="progress" aria-pressed="false"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>In progress <span>2</span></button>
+                <button type="button" class="filter" data-filter="progress" aria-pressed="false"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>In progress <span>3</span></button>
                 <button type="button" class="filter" data-filter="internship" aria-pressed="false"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Internship <span>2</span></button>
             </div>
 
@@ -347,12 +421,12 @@
                     <span class="group-num"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shape-cookie"/></svg><b>04</b></span>
                     <div class="group-text">
                         <h3>In progress</h3>
-                        <p>On my desk right now. A café site and a few more are on the way.</p>
+                        <p>On my desk right now: a loan advisory site, a café and a clothing brand.</p>
                     </div>
                     <svg class="toon" viewBox="0 0 120 120" aria-hidden="true"><use href="#toon-cone"/></svg>
                 </header>
                 <div class="work-grid">
-                    <article class="work-card reveal" id="work-finpro">
+                    <article class="work-card wide reverse reveal" id="work-finpro">
                         <div class="work-shot"><span class="sticker" style="--s:var(--g-red-d); --s-ink:#fff"><i class="pulse"></i>In progress</span><img src="project-finpro.jpg" alt="Shree Falodi Finpro website, in progress" loading="lazy" width="1024" height="576"></div>
                         <div class="work-info">
                             <p class="mono kind">Client · Loan advisory · Kota</p>
@@ -373,6 +447,19 @@
                             <p>A website for a café. It's at the design stage, so there are no screenshots yet. They'll go up here when it's live.</p>
                             <ul class="tags"><li>Client work</li><li>Design stage</li></ul>
                             <div class="work-actions">
+                                <button class="btn light small" type="button" data-ask="What are you working on right now?">Ask Devan</button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="work-card reveal" id="work-clothing">
+                        <div class="work-shot toon-shot mint"><span class="sticker" style="--s:var(--g-red-d); --s-ink:#fff"><i class="pulse"></i>In progress</span><svg class="tee" viewBox="0 0 160 160" aria-hidden="true"><use href="#toon-tee"/></svg></div>
+                        <div class="work-info">
+                            <p class="mono kind">Client · Clothing brand</p>
+                            <h4>Clothing brand website</h4>
+                            <p>A website for a clothing brand, being built now. The project is confidential and I don't have permission to show it yet, so there's no name, link or screenshot here.</p>
+                            <ul class="tags"><li>Client work</li><li>Confidential</li></ul>
+                            <div class="work-actions">
+                                <span class="private-note mono">Confidential · not linked</span>
                                 <button class="btn light small" type="button" data-ask="What are you working on right now?">Ask Devan</button>
                             </div>
                         </div>
@@ -502,8 +589,8 @@
                     <p class="mono when">Ongoing</p>
                     <div>
                         <h3>Freelance web developer <span>· Client websites</span></h3>
-                        <p>Avichal Techno Labs and Vidhyasthali Library are live. Shree Falodi Finpro and a café site
-                            are in progress.</p>
+                        <p>Avichal Techno Labs and Vidhyasthali Library are live. Shree Falodi Finpro, a café site
+                            and a clothing brand site are in progress.</p>
                     </div>
                 </li>
                 <li class="reveal">
@@ -688,8 +775,8 @@
         <img id="lightboxImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
     </div>
 
-    <script src="devan.js?v=28"></script>
-    <script src="site.js?v=3"></script>
+    <script src="devan.js?v=29"></script>
+    <script src="site.js?v=4"></script>
 </body>
 
 </html>

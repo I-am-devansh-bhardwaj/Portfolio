@@ -68,6 +68,7 @@ I designed and built the website for Vidhyasthali Library, a library and reading
 - **Vidhyasthali Library**: reading hall in Barmer. Live at [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
 - **Shree Falodi Finpro**: loan advisory in Kota. In progress.
 - **A café website**: in progress.
+- **A clothing brand website**: in progress. It's confidential, so no name or link yet.
 
 Need a website? [Email me](mailto:devanshbhardwaj375@gmail.com).`,
 
@@ -114,8 +115,9 @@ A free toolkit site with 30+ tools: merge and split PDFs, compress images, make 
 
 - **Shree Falodi Finpro**: website for a loan advisory in Kota. It's a client's site, so it isn't linked.
 - **A café website**: still at the design stage.
+- **A clothing brand website**: being built now. The project is confidential and I don't have permission to show it yet, so I can't share the name, a link or screenshots.
 
-A few more are on the way. Screenshots go up here once they're live.`,
+Screenshots go up here once they're live and I'm allowed to show them.`,
 
         certificate: `**Internship certificate, Palarsoft Internet Pvt. Ltd.**
 
@@ -137,7 +139,7 @@ You can view the full-resolution copy and download it right here.`,
 - **NextTool**: 30+ free browser tools. [nexttool.in](https://www.nexttool.in/)
 
 **In progress**
-- **Shree Falodi Finpro** and a **café website**.
+- **Shree Falodi Finpro**, a **café website** and a **clothing brand website** (confidential).
 
 **Paid internship**
 - **Palarsoft**: the company site ([palarsoft.online](https://palarsoft.online/)) and blog sites for clients.
@@ -160,7 +162,7 @@ I'm open to full-stack roles, internships and collaborations.`,
 - **Education:** B.Tech CSE, second year, Global Institute of Technology (GIT), Jaipur, affiliated with RTU Kota
 - **Experience:** paid internship at Palarsoft Internet Pvt. Ltd., full-stack development on real projects (MCA-recognised certificate)
 - **Startup:** founder and developer, Orbnet ([orbnet.in](https://orbnet.in)), a registered MSME (UDYAM-RJ-17-0709210)
-- **Client work:** Avichal Techno Labs and Vidhyasthali Library (live); Shree Falodi Finpro and a café site (in progress)
+- **Client work:** Avichal Techno Labs and Vidhyasthali Library (live); Shree Falodi Finpro, a café site and a clothing brand site (in progress)
 - **Personal project:** NextTool ([nexttool.in](https://www.nexttool.in/))
 - **Stack:** HTML, CSS, JavaScript, Bootstrap, Node.js, Express, MongoDB, C++`,
 
@@ -198,7 +200,7 @@ Some things you could ask about:
         { id: 'library', terms: [[3, 'vidhyasthali', 'library', 'barmer'], [1, 'books?', 'reading']] },
         { id: 'nexttool', terms: [[4, 'nexttool', 'next tool', 'nexttool\\.in'], [3, 'personal projects?', 'side projects?'], [1, 'pdfs?', 'qr']] },
         { id: 'freelance', terms: [[3, 'freelanc\\w*', 'clients?', 'client work'], [2, 'websites?', 'hire you for']] },
-        { id: 'inprogress', terms: [[4, 'cafe', 'café', 'in progress', 'work in progress', 'upcoming', 'pipeline'], [3, 'working on', 'currently building', 'right now', 'cooking']] },
+        { id: 'inprogress', terms: [[4, 'cafe', 'café', 'in progress', 'work in progress', 'upcoming', 'pipeline', 'cloth(ing|es)?', 'apparel', 'fashion', 'garments?', 't-?shirts?', 'confidential'], [3, 'working on', 'currently building', 'right now', 'cooking']] },
         { id: 'creative', terms: [[3, 'algorithm soft', 'youtube', 'yt', 'channel'], [2, 'videos?', 'creative']] },
         { id: 'hackathon', terms: [[3, 'hackathons?', 'paradise'], [2, 'organi[sz](er|ing|e|ed)', 'leadership', 'events?', 'prizes?', 'sponsors?', 'competition'], [1, 'lead']] },
         { id: 'orbnet', terms: [[3, 'orbnet', 'msme', 'udyam', 'registered company', 'company registration'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*']] },

@@ -8,12 +8,13 @@ B.Tech CSE student at GIT Jaipur (affiliated with RTU Kota), founder of [Orbnet]
 
 A single scrolling page with a light, editorial look, Google-colour shapes and hand-drawn spot illustrations:
 
+- **Navigation**: a pill menu with every section and a Work dropdown for the five groups; on tablets and phones it becomes a Menu button that opens a sheet
 - **Hero**: floating tiles for GitHub, YouTube, email and LinkedIn around my photo, which drift toward the pointer
 - **Work**, sorted into five groups you can filter:
   - **Our platform**: [Orbnet](https://orbnet.in) (MSME registered, Udyam UDYAM-RJ-17-0709210) and Hackathon Paradise
   - **Client projects**: [Avichal Techno Labs](https://avichaltechnolabs.com/) and [Vidhyasthali Library](https://www.vidhyasthalilibrary.online/)
   - **Personal project**: [NextTool](https://www.nexttool.in/)
-  - **In progress**: Shree Falodi Finpro and a café website
+  - **In progress**: Shree Falodi Finpro, a café website and a clothing brand website (confidential, so no name or link)
   - **Internship** (paid): the [Palarsoft](https://palarsoft.online/) website and blog sites for clients
 - **About**, **Experience**, **Algorithm Soft** (my YouTube channel), **Skills** and **Contact**
 - **Ask Devan**: a chat with Devan, my AI twin, who answers questions about my work in my own words, tailored for a recruiter, engineer, founder or creator. Its suggestions jump to the right project or open the certificate and poster.

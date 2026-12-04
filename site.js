@@ -42,14 +42,18 @@
         reveals.forEach(el => el.classList.add('in'));
     }
 
-    const navLinks = $$('.pill-nav a');
-    const sections = ['work', 'about', 'contact'].map(id => document.getElementById(id));
+    const navLinks = $$('[data-nav]');
+    const navNow = $('.nav-now');
+    const sections = ['work', 'about', 'experience', 'youtube', 'skills', 'contact'].map(id => document.getElementById(id));
     function syncNav() {
         const y = window.scrollY + window.innerHeight * 0.35;
         let current = null;
         sections.forEach(sec => { if (sec && sec.offsetTop <= y) current = sec.id; });
-        // About covers the sections between it and Contact
+        // the page ends before Contact can reach the line, so the bottom counts as Contact
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
         navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === current));
+        const label = current && $('.sheet-links [data-nav="' + current + '"] .nm');
+        if (navNow) navNow.textContent = label ? label.textContent : '';
     }
     window.addEventListener('scroll', syncNav, { passive: true });
     syncNav();
@@ -107,6 +111,50 @@
     }
 
     filters.forEach(f => f.addEventListener('click', () => setFilter(f.dataset.filter)));
+
+    // ===================================================================
+    // MENU (tablets and phones) & WORK GROUP LINKS
+    // ===================================================================
+    const sheet = $('#navSheet');
+    const navToggle = $('.nav-toggle');
+
+    function openSheet() {
+        sheet.inert = false;
+        sheet.classList.add('open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        document.documentElement.classList.add('sheet-open');
+        setTimeout(() => $('.sheet-links a', sheet).focus({ preventScroll: true }), 60);
+    }
+
+    function closeSheet(returnFocus = true) {
+        if (!sheet.classList.contains('open')) return;
+        sheet.classList.remove('open');
+        sheet.inert = true;
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('sheet-open');
+        if (returnFocus) navToggle.focus({ preventScroll: true });
+    }
+
+    navToggle.addEventListener('click', () => (sheet.classList.contains('open') ? closeSheet() : openSheet()));
+    sheet.addEventListener('click', (e) => {
+        if (e.target.closest('[data-sheet-close]')) closeSheet();
+        else if (e.target.closest('a[href^="#"]')) closeSheet(false);
+    });
+    // the menu is only for narrow screens; close it if the window grows
+    window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) closeSheet(false); });
+
+    // menu links go through scrollToEl, which shows a group hidden by a filter
+    // and finishes a long scroll that stopped short
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('.pill-nav a[href^="#"], .nav-sheet a[href^="#"]');
+        if (!link) return;
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target) return;
+        e.preventDefault();
+        link.blur();
+        scrollToEl(target);
+        history.replaceState(null, '', link.getAttribute('href'));
+    });
 
     // ===================================================================
     // IMAGE VIEWER
@@ -200,7 +248,7 @@
     function scrollToEl(el) {
         if (!el) return;
         if (el.closest('.group[hidden]')) setFilter('all');
-        if (window.innerWidth <= 600) closeDevan();
+        if (window.innerWidth <= 600 && !panel.hidden) closeDevan();
         el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
         // a long smooth scroll can stop short (e.g. interrupted); finish it if so
         setTimeout(() => {
@@ -222,6 +270,7 @@
         'project:nexttool': () => scrollToEl($('#work-nexttool')),
         'project:palarsoft': () => scrollToEl($('#work-palarsoft')),
         'project:cafe': () => scrollToEl($('#work-cafe')),
+        'project:clothing': () => scrollToEl($('#work-clothing')),
         progress: () => scrollToEl($('#group-progress')),
         certificate: () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate'),
         'certificate-full': () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate'),
@@ -328,6 +377,8 @@
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if (!lightbox.hidden) closeLightbox();
+        else if (sheet.classList.contains('open')) closeSheet();
         else if (!panel.hidden) closeDevan();
+        else if (document.activeElement && document.activeElement.closest('.nav-drop')) document.activeElement.blur();
     });
 })();
