@@ -1,7 +1,8 @@
 /**
  * DEVANSH BHARDWAJ — portfolio page
- * Live Jaipur clock, scroll reveals, the floating hero tiles, the image
- * viewer and "Ask Devan" (answers come from devan.js, shared with Devansh OS).
+ * Live Jaipur clock, scroll reveals, the floating hero tiles and shapes,
+ * work filters, the image viewer and "Ask Devan" (answers come from
+ * devan.js, shared with Devansh OS).
  */
 
 (function () {
@@ -57,11 +58,16 @@
     // HERO TILES: drift toward the pointer
     // ===================================================================
     const blobs = $$('.blob');
+    const shapes = $('.hero-shapes');
     if (finePointer && !reduceMotion) {
         let frame = 0;
         window.addEventListener('pointermove', (e) => {
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(() => {
+                if (shapes && window.scrollY < window.innerHeight) {
+                    shapes.style.setProperty('--px', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+                    shapes.style.setProperty('--py', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+                }
                 blobs.forEach(blob => {
                     const r = blob.getBoundingClientRect();
                     const dx = e.clientX - (r.left + r.width / 2);
@@ -74,6 +80,33 @@
             });
         }, { passive: true });
     }
+
+    // ===================================================================
+    // WORK FILTERS
+    // ===================================================================
+    const filters = $$('.filter');
+    const groups = $$('.group');
+
+    function setFilter(name) {
+        filters.forEach(f => {
+            const on = f.dataset.filter === name;
+            f.classList.toggle('on', on);
+            f.setAttribute('aria-pressed', String(on));
+        });
+        groups.forEach(g => {
+            const show = name === 'all' || g.dataset.group === name;
+            if (show && g.hidden) {
+                g.hidden = false;
+                g.classList.remove('pop');
+                void g.offsetWidth;
+                g.classList.add('pop');
+            } else if (!show) {
+                g.hidden = true;
+            }
+        });
+    }
+
+    filters.forEach(f => f.addEventListener('click', () => setFilter(f.dataset.filter)));
 
     // ===================================================================
     // IMAGE VIEWER
@@ -166,8 +199,14 @@
     // Chip actions: on this page they scroll to the matching part, or open an image
     function scrollToEl(el) {
         if (!el) return;
+        if (el.closest('.group[hidden]')) setFilter('all');
         if (window.innerWidth <= 600) closeDevan();
         el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        // a long smooth scroll can stop short (e.g. interrupted); finish it if so
+        setTimeout(() => {
+            const top = el.getBoundingClientRect().top;
+            if (top < -20 || top > 220) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 1300);
         if (el.classList.contains('work-card')) {
             el.classList.add('flash');
             setTimeout(() => el.classList.remove('flash'), 1600);
@@ -180,6 +219,10 @@
         'project:finpro': () => scrollToEl($('#work-finpro')),
         'project:avichal': () => scrollToEl($('#work-avichal')),
         'project:library': () => scrollToEl($('#work-library')),
+        'project:nexttool': () => scrollToEl($('#work-nexttool')),
+        'project:palarsoft': () => scrollToEl($('#work-palarsoft')),
+        'project:cafe': () => scrollToEl($('#work-cafe')),
+        progress: () => scrollToEl($('#group-progress')),
         certificate: () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate'),
         'certificate-full': () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate'),
         poster: () => openLightbox('hackathon-paradise.jpg', 'Hackathon Paradise poster'),

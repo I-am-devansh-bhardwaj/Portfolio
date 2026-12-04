@@ -775,6 +775,10 @@
         'project:finpro': () => openProject('finpro'),
         'project:avichal': () => openProject('avichal'),
         'project:library': () => openProject('library'),
+        'project:nexttool': () => openProject('nexttool'),
+        'project:palarsoft': () => openProject('palarsoft'),
+        'project:cafe': () => openProject('finpro'),
+        progress: () => openProject('finpro'),
         certificate: () => openApp('certificate'),
         'certificate-full': () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate'),
         poster: () => openLightbox('hackathon-paradise.jpg', 'Hackathon Paradise poster'),
@@ -1160,7 +1164,7 @@
 
     const DIRS = {
         '~': ['About.txt', 'Projects/', 'Experience/', 'Algorithm-Soft/', 'Skills.txt', 'Contact.vcf', 'Certificate.jpg', 'Hackathon-Paradise.jpg'],
-        '~/Projects': ['orbnet/', 'finpro/', 'avichal/', 'library/', 'blog/', 'hackathon/', 'youtube/'],
+        '~/Projects': ['orbnet/', 'avichal/', 'library/', 'nexttool/', 'finpro/', 'palarsoft/', 'blog/', 'hackathon/', 'youtube/'],
         '~/Experience': ['orbnet.md', 'hackathon-paradise.md', 'palarsoft.md', 'freelance.md', 'education.md'],
         '~/Algorithm-Soft': Object.keys(VIDEOS)
     };
@@ -1170,7 +1174,8 @@
         about: 'about', projects: 'projects', experience: 'experience', youtube: 'youtube', 'algorithm-soft': 'youtube',
         hackathon: 'hackathon', certificate: 'certificate', skills: 'skills', contact: 'contact', mail: 'contact',
         devan: 'devan', settings: 'settings', terminal: 'terminal',
-        orbnet: ['project', 'orbnet'], finpro: ['project', 'finpro'], avichal: ['project', 'avichal'], library: ['project', 'library'], blog: ['project', 'blog']
+        orbnet: ['project', 'orbnet'], finpro: ['project', 'finpro'], avichal: ['project', 'avichal'], library: ['project', 'library'], blog: ['project', 'blog'],
+        nexttool: ['project', 'nexttool'], palarsoft: ['project', 'palarsoft']
     };
 
     const FILES = {
@@ -1198,7 +1203,7 @@
         'DESCRIPTION',
         '       Second-year B.Tech CSE student at GIT Jaipur (affiliated to RTU',
         '       Kota). Founded Orbnet, interned at Palarsoft as a frontend',
-        '       developer, and builds websites as a freelancer.',
+        '       developer, builds websites for clients and made NextTool.',
         '',
         'SEE ALSO',
         '       projects, experience, contact, ask'
@@ -1248,7 +1253,7 @@
                 '  projects           things I\'ve shipped',
                 '  experience         roles and education',
                 '  skills             what I work with',
-                '  freelance          freelance websites',
+                '  freelance          client websites',
                 '  youtube            Algorithm Soft videos',
                 '  hackathon          Hackathon Paradise',
                 '  contact            how to reach me',
@@ -1430,10 +1435,12 @@
         { label: 'Terminal', app: 'terminal', kw: 'shell command line' },
         { label: 'Settings', app: 'settings', kw: 'photo sound motion preferences' },
         { label: 'Orbnet', app: 'projects', project: 'orbnet', sub: 'Project', kw: 'startup internship platform' },
-        { label: 'Shree Falodi Finpro', app: 'projects', project: 'finpro', sub: 'Project', kw: 'client website loan kota' },
-        { label: 'Avichal Techno Labs', app: 'projects', project: 'avichal', sub: 'Project', kw: 'freelance website' },
-        { label: 'Vidhyasthali Library', app: 'projects', project: 'library', sub: 'Project', kw: 'freelance website barmer' },
-        { label: 'Client blog platform', app: 'projects', project: 'blog', sub: 'Project', kw: 'palarsoft internship' },
+        { label: 'Shree Falodi Finpro', app: 'projects', project: 'finpro', sub: 'Project', kw: 'client website loan kota in progress' },
+        { label: 'Avichal Techno Labs', app: 'projects', project: 'avichal', sub: 'Project', kw: 'client website 3d digital marketing' },
+        { label: 'Vidhyasthali Library', app: 'projects', project: 'library', sub: 'Project', kw: 'client website barmer' },
+        { label: 'NextTool', app: 'projects', project: 'nexttool', sub: 'Project', kw: 'personal pdf tools nexttool.in' },
+        { label: 'Palarsoft website', app: 'projects', project: 'palarsoft', sub: 'Project', kw: 'palarsoft.online internship paid' },
+        { label: 'Client blog sites', app: 'projects', project: 'blog', sub: 'Project', kw: 'palarsoft internship' },
         { label: 'Light mode', app: 'settings', sub: 'Appearance', kw: 'theme white appearance', run: () => setTheme('light', true) },
         { label: 'Dark mode', app: 'settings', sub: 'Appearance', kw: 'theme black night appearance', run: () => setTheme('dark', true) },
         { label: 'Mission Control', app: 'settings', sub: 'Action', kw: 'windows overview expose activities', run: () => setMission(true) },

@@ -18,11 +18,11 @@
     const KNOWLEDGE_BASE = {
         email: "devanshbhardwaj375@gmail.com",
 
-        about: `I'm a second-year B.Tech CSE student at Global Institute of Technology (GIT), Jaipur, affiliated to Rajasthan Technical University (RTU), Kota. In my first year I started **Orbnet**, an internship discovery platform for students, and signed Avichal Techno Labs as our first paying client. I also spent three months as a paid frontend developer intern at **Palarsoft Internet Pvt. Ltd.**, building client websites and working on AI video pipelines, and I build websites for clients as a freelancer.
+        about: `I'm a second-year B.Tech CSE student at Global Institute of Technology (GIT), Jaipur, affiliated to Rajasthan Technical University (RTU), Kota. In first year I started **Orbnet**, our internship platform for students, and Avichal Techno Labs became our first paying partner. I did a paid three-month frontend internship at **Palarsoft Internet Pvt. Ltd.**, I build websites for clients, and I made **NextTool** on the side.
 
 Right now most of my spare time goes into data structures and algorithms in C++.`,
 
-        orbnet: `**Orbnet** — founder and lead developer, May 2026 to now.
+        orbnet: `**Orbnet**: founder and lead developer, May 2026 to now.
 
 - An internship discovery platform for students that also helps early-stage startups find talent.
 - It tracks the career pages of 80+ companies and brings every internship, trainee and entry-level role into one list, refreshed every 6 hours.
@@ -33,27 +33,28 @@ Right now most of my spare time goes into data structures and algorithms in C++.
 
 Why I started it: in first year I watched classmates who wanted real experience struggle to find internships that taught them anything. Orbnet connects them with startups that need the help.`,
 
-        palarsoft: `**Palarsoft Internet Pvt. Ltd.** — frontend developer intern, April to June 2026. Paid and remote.
+        palarsoft: `**Palarsoft Internet Pvt. Ltd.**: frontend developer intern, April to June 2026. Paid and remote.
 
-- Built responsive multi-page client blog websites from scratch with HTML, CSS, JavaScript and Bootstrap.
-- Integrated HeyGen AI avatar videos into client landing pages and marketing material.
-- Maintained production code and fixed UI issues from client feedback.
+- Worked on the company website, [palarsoft.online](https://palarsoft.online/).
+- Built responsive multi-page blog sites for clients with HTML, CSS, JavaScript and Bootstrap.
+- Added HeyGen AI avatar videos to client landing pages and marketing material.
+- Fixed UI issues on live sites from client feedback.
 
-The certificate is issued and verified under the Ministry of Corporate Affairs (MCA), Government of India. You can view it right here.`,
+The certificate is recognised under the Ministry of Corporate Affairs (MCA), Government of India. You can view it right here.`,
 
-        finpro: `**Shree Falodi Finpro** — client project.
+        finpro: `**Shree Falodi Finpro**: client project, in progress.
 
-I built the website for Shree Falodi Finpro, a loan advisory in Kota, Rajasthan: service pages for every kind of loan and insurance cover, an EMI calculator, lender comparisons and an enquiry flow.
+I'm building the website for Shree Falodi Finpro, a loan advisory in Kota, Rajasthan: a page for each kind of loan and insurance, an EMI calculator and lender comparisons.
 
-It's a client's site, so I don't link to it here.`,
+It's still in progress and it's a client's site, so I don't link to it here.`,
 
-        avichal: `**Avichal Techno Labs website** — freelance project. [avichaltechnolabs.com](https://avichaltechnolabs.com/)
+        avichal: `**Avichal Techno Labs**: client project. [avichaltechnolabs.com](https://avichaltechnolabs.com/)
 
-I built the website for Avichal Techno Labs, a software company in Jaipur that makes websites, mobile apps and custom software for businesses.
+Avichal Techno Labs is an IT solutions and digital marketing company in Jaipur. We handle their website ourselves, start to finish, including the 3D lotus that opens the home page.
 
-Avichal Techno Labs was also Orbnet's first paying partner.`,
+They were also Orbnet's first paying partner.`,
 
-        library: `**Vidhyasthali Library** — freelance project. [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
+        library: `**Vidhyasthali Library**: client project. [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
 
 I designed and built the website for Vidhyasthali Library, a library and reading hall for students in Barmer, Rajasthan.
 
@@ -61,11 +62,12 @@ I designed and built the website for Vidhyasthali Library, a library and reading
 - 12+ classic Hindi and English books students can read online for free. No sign-up.
 - Mobile-first layout that loads quickly, built with plain HTML, CSS and JavaScript, with care for typography and SEO.`,
 
-        freelance: `I take on freelance and client website projects. Three I've shipped:
+        freelance: `Client projects:
 
-- **Shree Falodi Finpro** — website for a loan advisory in Kota (client project).
-- **Avichal Techno Labs** — website for a software company in Jaipur. [avichaltechnolabs.com](https://avichaltechnolabs.com/)
-- **Vidhyasthali Library** — website for a library and reading hall in Barmer. [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
+- **Avichal Techno Labs**: IT solutions and digital marketing company in Jaipur. Live at [avichaltechnolabs.com](https://avichaltechnolabs.com/)
+- **Vidhyasthali Library**: reading hall in Barmer. Live at [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
+- **Shree Falodi Finpro**: loan advisory in Kota. In progress.
+- **A café website**: in progress.
 
 Need a website? [Email me](mailto:devanshbhardwaj375@gmail.com).`,
 
@@ -89,7 +91,7 @@ A few videos:
 
 Watch the rest at [youtube.com/@algorithmsoft](https://www.youtube.com/@algorithmsoft)`,
 
-        hackathon: `**Hackathon Paradise** — a hackathon I organised through Orbnet on 11 October.
+        hackathon: `**Hackathon Paradise**: a hackathon I organised through Orbnet on 11 October.
 
 - 100% online, 12 hours, teams of 1–4.
 - Three rounds: PPT round, prototype, then a mega final. Open innovation alongside set problem statements.
@@ -99,22 +101,47 @@ Watch the rest at [youtube.com/@algorithmsoft](https://www.youtube.com/@algorith
 
 As the organiser I set up registration, wrote the problem statements and submission guidelines, and coordinated teams, mentors and judging.`,
 
-        certificate: `**Internship certificate — Palarsoft Internet Pvt. Ltd.**
+        nexttool: `**NextTool**: my personal project. [nexttool.in](https://www.nexttool.in/)
+
+A free toolkit site with 30+ tools: merge and split PDFs, compress images, make QR codes, build a resume, and more.
+
+- Everything runs in the browser, so your files never leave your device.
+- Free, with no sign-up.
+- It was one of the sponsors of Hackathon Paradise.`,
+
+        inprogress: `On my desk right now:
+
+- **Shree Falodi Finpro**: website for a loan advisory in Kota. It's a client's site, so it isn't linked.
+- **A café website**: still at the design stage.
+
+A few more are on the way. Screenshots go up here once they're live.`,
+
+        certificate: `**Internship certificate, Palarsoft Internet Pvt. Ltd.**
 
 Frontend developer intern, three-month paid programme. The certificate is recognised under the Ministry of Corporate Affairs (MCA), Government of India.
 
 You can view the full-resolution copy and download it right here.`,
 
-        projects: `Things I've shipped:
+        projects: `Here's everything, sorted:
 
-1. **Orbnet** — my startup: internship discovery, with Avichal Techno Labs as first partner. [orbnet.in](https://orbnet.in)
-2. **Shree Falodi Finpro** — client website for a loan advisory in Kota.
-3. **Avichal Techno Labs** — freelance website for a software company in Jaipur. [avichaltechnolabs.com](https://avichaltechnolabs.com/)
-4. **Vidhyasthali Library** — freelance website for a library and reading hall in Barmer. [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
-5. **Client blog platform** — multi-page blog built during my Palarsoft internship.
-6. **Algorithm Soft** — a YouTube channel with educational programming videos. [youtube.com/@algorithmsoft](https://www.youtube.com/@algorithmsoft)
+**Our platform**
+- **Orbnet**: internship platform for students. [orbnet.in](https://orbnet.in)
+- **Hackathon Paradise**: 12-hour online hackathon we ran through Orbnet.
 
-Screenshots are on this site.`,
+**Client projects**
+- **Avichal Techno Labs**: [avichaltechnolabs.com](https://avichaltechnolabs.com/)
+- **Vidhyasthali Library**: [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
+
+**Personal project**
+- **NextTool**: 30+ free browser tools. [nexttool.in](https://www.nexttool.in/)
+
+**In progress**
+- **Shree Falodi Finpro** and a **café website**.
+
+**Paid internship**
+- **Palarsoft**: the company site ([palarsoft.online](https://palarsoft.online/)) and blog sites for clients.
+
+Plus **Algorithm Soft**, my YouTube channel.`,
 
         contact: `Email is the quickest way to reach me.
 
@@ -129,15 +156,16 @@ I'm open to frontend roles, internships and collaborations.`,
 
         resume: `The short version:
 
-- **Education:** B.Tech CSE, second year — Global Institute of Technology (GIT), Jaipur, affiliated to RTU Kota
+- **Education:** B.Tech CSE, second year, Global Institute of Technology (GIT), Jaipur, affiliated to RTU Kota
 - **Experience:** paid frontend developer intern, Palarsoft Internet Pvt. Ltd. (MCA-recognised certificate)
 - **Startup:** founder and developer, Orbnet ([orbnet.in](https://orbnet.in))
-- **Freelance and client work:** websites for Shree Falodi Finpro, Avichal Techno Labs and Vidhyasthali Library
+- **Client work:** Avichal Techno Labs and Vidhyasthali Library (live); Shree Falodi Finpro and a café site (in progress)
+- **Personal project:** NextTool ([nexttool.in](https://www.nexttool.in/))
 - **Stack:** HTML, CSS, JavaScript, Bootstrap, C++, HeyGen, DaVinci Resolve`,
 
         greeting: `Hey, I'm **Devan**, Devansh's AI twin. I answer as him, using words he wrote himself.
 
-Ask me about Orbnet, the Palarsoft internship, his client websites, Algorithm Soft, Hackathon Paradise, or how DSA in C++ is going.`,
+Ask me about Orbnet, his client websites, NextTool, the Palarsoft internship, Algorithm Soft, Hackathon Paradise, or how DSA in C++ is going.`,
 
         devan: `I'm **Devan**, Devansh Bhardwaj's AI twin. Think of me as a version of him you can talk to any time.
 
@@ -145,7 +173,7 @@ Ask me anything about his work and I'll answer in his voice: his startup Orbnet,
 
 Every answer is written by Devansh himself, so what you read is exactly what he'd tell you.`,
 
-        overview: `I'm a second-year B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota). I founded Orbnet ([orbnet.in](https://orbnet.in)), did a paid frontend internship at Palarsoft, and build websites for clients, including Shree Falodi Finpro, [avichaltechnolabs.com](https://avichaltechnolabs.com/) and [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/).
+        overview: `I'm a second-year B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota). I run Orbnet ([orbnet.in](https://orbnet.in)), build websites for clients like [avichaltechnolabs.com](https://avichaltechnolabs.com/) and [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/), made [NextTool](https://www.nexttool.in/), and did a paid frontend internship at Palarsoft.
 
 Some things you could ask about:
 
@@ -167,7 +195,9 @@ Some things you could ask about:
         { id: 'finpro', terms: [[4, 'finpro', 'falodi', 'shree falodi', 'finora'], [2, 'loans?']] },
         { id: 'avichal', terms: [[4, 'avichal', 'avichaltechnolabs', 'techno labs']] },
         { id: 'library', terms: [[3, 'vidhyasthali', 'library', 'barmer'], [1, 'books?', 'reading']] },
+        { id: 'nexttool', terms: [[4, 'nexttool', 'next tool', 'nexttool\\.in'], [3, 'personal projects?', 'side projects?'], [1, 'pdfs?', 'qr']] },
         { id: 'freelance', terms: [[3, 'freelanc\\w*', 'clients?', 'client work'], [2, 'websites?', 'hire you for']] },
+        { id: 'inprogress', terms: [[4, 'cafe', 'café', 'in progress', 'work in progress', 'upcoming', 'pipeline'], [3, 'working on', 'currently building', 'right now', 'cooking']] },
         { id: 'creative', terms: [[3, 'algorithm soft', 'youtube', 'yt', 'channel'], [2, 'videos?', 'creative']] },
         { id: 'hackathon', terms: [[3, 'hackathons?', 'paradise'], [2, 'organi[sz](er|ing|e|ed)', 'leadership', 'events?', 'prizes?', 'sponsors?', 'competition'], [1, 'lead']] },
         { id: 'orbnet', terms: [[3, 'orbnet'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*', 'partner']] },
@@ -209,7 +239,7 @@ Some things you could ask about:
     // ===================================================================
     const PERSPECTIVE_NOTES = {
         Engineer: "> From the engineering side: semantic HTML, CSS that stays maintainable as a site grows, plain JavaScript where a framework isn't needed, and getting time and space complexity right in C++.",
-        Founder: "> From the founder side: ship early, listen to users, and land real partners — Avichal Techno Labs was the first. The rest follows from that.",
+        Founder: "> From the founder side: ship early, listen to users, and land real partners. Avichal Techno Labs was the first. The rest follows from that.",
         Creator: "> From the creator side: I also run Algorithm Soft, a YouTube channel where I make educational programming videos."
     };
 
@@ -224,6 +254,8 @@ Some things you could ask about:
         projects: { label: "All projects", query: "Show me all your projects." },
         contact: { label: "Contact", query: "How can I contact you?" },
         hackathon: { label: "Hackathon Paradise", query: "Tell me about Hackathon Paradise." },
+        nexttool: { label: "NextTool", query: "Tell me about NextTool." },
+        inprogress: { label: "In progress", query: "What are you working on right now?" },
         projectsApp: { label: "See all work", action: 'projects' },
         orbnetApp: { label: "See screenshots", action: 'project:orbnet' },
         finproApp: { label: "See screenshots", action: 'project:finpro' },
@@ -239,6 +271,11 @@ Some things you could ask about:
         contactApp: { label: "Contact details", action: 'contact' },
         visitOrbnet: { label: "Visit orbnet.in", url: "https://orbnet.in" },
         visitAvichal: { label: "Visit avichaltechnolabs.com", url: "https://avichaltechnolabs.com/" },
+        visitNexttool: { label: "Visit nexttool.in", url: "https://www.nexttool.in/" },
+        visitPalarsoft: { label: "Visit palarsoft.online", url: "https://palarsoft.online/" },
+        nexttoolApp: { label: "See screenshots", action: 'project:nexttool' },
+        palarsoftApp: { label: "See the work", action: 'project:palarsoft' },
+        progressApp: { label: "See what's in progress", action: 'progress' },
         visitLibrary: { label: "Visit the library site", url: "https://www.vidhyasthalilibrary.online/" },
         visitYoutube: { label: "Visit the channel", url: "https://www.youtube.com/@algorithmsoft" },
         email: { label: "Send an email", url: "mailto:devanshbhardwaj375@gmail.com" },
@@ -247,16 +284,18 @@ Some things you could ask about:
     };
 
     const RESPONSES = {
-        greeting: ['about', 'orbnet', 'freelance', 'projects'],
+        greeting: ['about', 'orbnet', 'freelance', 'nexttool'],
         devan: ['about', 'projects', 'contact'],
         orbnet: ['visitOrbnet', 'orbnetApp', 'hackathon'],
-        finpro: ['finproApp', 'freelance', 'email'],
+        finpro: ['finproApp', 'inprogress', 'email'],
+        nexttool: ['visitNexttool', 'nexttoolApp', 'projects'],
+        inprogress: ['progressApp', 'freelance', 'email'],
         avichal: ['visitAvichal', 'avichalApp', 'freelance'],
-        palarsoft: ['certificateApp', 'orbnet', 'skills'],
+        palarsoft: ['certificateApp', 'visitPalarsoft', 'palarsoftApp'],
         certificate: ['certificateFull', 'palarsoft'],
         library: ['visitLibrary', 'libraryApp', 'freelance'],
-        freelance: ['finproCard', 'visitAvichal', 'visitLibrary', 'email'],
-        projects: ['projectsApp', 'freelance', 'creative'],
+        freelance: ['visitAvichal', 'visitLibrary', 'inprogress', 'email'],
+        projects: ['projectsApp', 'nexttool', 'inprogress'],
         skills: ['skillsApp', 'projects', 'palarsoft'],
         creative: ['youtubeApp', 'visitYoutube', 'about'],
         hackathon: ['viewPoster', 'hackathonApp', 'orbnet'],

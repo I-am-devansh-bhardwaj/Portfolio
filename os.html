@@ -30,7 +30,7 @@
     <script>
         try { if (localStorage.getItem('devansh_theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) { }
     </script>
-    <link rel="stylesheet" href="style.css?v=24">
+    <link rel="stylesheet" href="style.css?v=25">
 </head>
 
 <body>
@@ -144,9 +144,9 @@
                             <span class="announce-link">Ask Devan <span aria-hidden="true">→</span></span>
                         </button>
                         <h1 class="about-title">I build products<br>that <span class="accent">lift off.</span></h1>
-                        <p class="about-lead">I'm Devansh Bhardwaj — a second-year B.Tech CSE student at GIT Jaipur
-                            (affiliated to RTU Kota). I founded Orbnet, built client websites during a paid
-                            internship at Palarsoft, and do freelance projects.</p>
+                        <p class="about-lead">I'm Devansh, a second-year B.Tech CSE student at GIT Jaipur
+                            (RTU Kota). I run Orbnet, build websites for clients, made NextTool, and did a paid
+                            internship at Palarsoft.</p>
                         <div class="about-cta">
                             <button class="btn primary" type="button" data-open="projects">Open projects</button>
                             <button class="btn ghost" type="button" data-open="devan">Ask Devan</button>
@@ -170,10 +170,12 @@
                 <aside class="finder-side" aria-label="Projects">
                     <p class="finder-label">Projects</p>
                     <button class="finder-item active" type="button" data-project="orbnet"><span class="fi-dot" style="--c:#e85d2f"></span>Orbnet</button>
-                    <button class="finder-item" type="button" data-project="finpro"><span class="fi-dot" style="--c:#2f7cf6"></span>Shree Falodi Finpro</button>
                     <button class="finder-item" type="button" data-project="avichal"><span class="fi-dot" style="--c:#8b5cf6"></span>Avichal Techno Labs</button>
                     <button class="finder-item" type="button" data-project="library"><span class="fi-dot" style="--c:#f2a51c"></span>Vidhyasthali Library</button>
-                    <button class="finder-item" type="button" data-project="blog"><span class="fi-dot" style="--c:#2f7cf6"></span>Client blog platform</button>
+                    <button class="finder-item" type="button" data-project="nexttool"><span class="fi-dot" style="--c:#4f46e5"></span>NextTool</button>
+                    <button class="finder-item" type="button" data-project="finpro"><span class="fi-dot" style="--c:#2f7cf6"></span>Shree Falodi Finpro</button>
+                    <button class="finder-item" type="button" data-project="palarsoft"><span class="fi-dot" style="--c:#c9a227"></span>Palarsoft website</button>
+                    <button class="finder-item" type="button" data-project="blog"><span class="fi-dot" style="--c:#2f7cf6"></span>Client blog sites</button>
                     <button class="finder-item" type="button" data-project="hackathon"><span class="fi-dot" style="--c:#14a37f"></span>Hackathon Paradise</button>
                     <button class="finder-item" type="button" data-project="youtube"><span class="fi-dot" style="--c:#e53935"></span>Algorithm Soft</button>
                     <p class="finder-label">Elsewhere</p>
@@ -200,11 +202,11 @@
 
                     <article class="project" data-project="finpro">
                         <img src="project-finpro.jpg" alt="Shree Falodi Finpro website" class="project-shot" loading="lazy" width="1024" height="576">
-                        <p class="project-kind">Client project · Website</p>
+                        <p class="project-kind">Client project · In progress</p>
                         <h3>Shree Falodi Finpro</h3>
-                        <p>Website for a loan advisory in Kota, Rajasthan: service pages for every kind of loan and
-                            insurance cover, an EMI calculator, lender comparisons and an enquiry flow. It's a
-                            client's site, so it isn't linked here.</p>
+                        <p>Website for a loan advisory in Kota: a page for each kind of loan and insurance, an EMI
+                            calculator and lender comparisons. It's still being built and it's a client's site, so
+                            there's no public link.</p>
                         <ul class="tags"><li>Client work</li><li>Website</li><li>EMI calculator</li></ul>
                         <div class="project-actions">
                             <button class="btn ghost" type="button" data-ask="Tell me about the Shree Falodi Finpro website.">Ask Devan</button>
@@ -213,11 +215,11 @@
 
                     <article class="project" data-project="avichal">
                         <img src="project-avichal.jpg" alt="Avichal Techno Labs website" class="project-shot" loading="lazy" width="1024" height="576">
-                        <p class="project-kind">Freelance · Website</p>
+                        <p class="project-kind">Client project · IT solutions &amp; digital marketing</p>
                         <h3>Avichal Techno Labs</h3>
-                        <p>The website I built for Avichal Techno Labs, a software company in Jaipur that makes
-                            websites, mobile apps and custom software for businesses.</p>
-                        <ul class="tags"><li>Freelance</li><li>Website</li><li>Responsive</li></ul>
+                        <p>An IT solutions and digital marketing company in Jaipur. We handle their website
+                            ourselves, start to finish, including the 3D lotus that opens the home page.</p>
+                        <ul class="tags"><li>Client work</li><li>3D hero</li><li>Responsive</li></ul>
                         <div class="project-actions">
                             <a class="btn primary" href="https://avichaltechnolabs.com/" target="_blank" rel="noopener noreferrer">Visit avichaltechnolabs.com</a>
                             <button class="btn ghost" type="button" data-ask="Tell me about the Avichal Techno Labs website.">Ask Devan</button>
@@ -226,7 +228,7 @@
 
                     <article class="project" data-project="library">
                         <img src="project-library.jpg" alt="Vidhyasthali Library website" class="project-shot" loading="lazy" width="1024" height="528">
-                        <p class="project-kind">Freelance · Website</p>
+                        <p class="project-kind">Client project · Website</p>
                         <h3>Vidhyasthali Library</h3>
                         <p>Website I designed and built for a library and reading hall in Barmer, Rajasthan: the 32+
                             desk AC reading hall, 12+ classic Hindi and English books to read free online, no
@@ -238,12 +240,39 @@
                         </div>
                     </article>
 
+                    <article class="project" data-project="nexttool">
+                        <img src="project-nexttool.jpg" alt="NextTool homepage: free online PDF, image and resume tools" class="project-shot" loading="lazy" width="1024" height="640">
+                        <p class="project-kind">Personal project · nexttool.in</p>
+                        <h3>NextTool</h3>
+                        <p>My own toolkit site: 30+ free tools to merge and split PDFs, compress images, make QR
+                            codes and build a resume. Everything runs in the browser, so your files never leave your
+                            device, and there's no sign-up.</p>
+                        <ul class="tags"><li>30+ tools</li><li>Runs in the browser</li><li>Free</li></ul>
+                        <div class="project-actions">
+                            <a class="btn primary" href="https://www.nexttool.in/" target="_blank" rel="noopener noreferrer">Visit nexttool.in</a>
+                            <button class="btn ghost" type="button" data-ask="Tell me about NextTool.">Ask Devan</button>
+                        </div>
+                    </article>
+
+                    <article class="project" data-project="palarsoft">
+                        <img src="project-palarsoft.jpg" alt="Palarsoft website: websites, apps and software for businesses" class="project-shot" loading="lazy" width="1024" height="640">
+                        <p class="project-kind">Paid internship · palarsoft.online</p>
+                        <h3>Palarsoft website</h3>
+                        <p>Palarsoft's own site, from my paid frontend internship: service pages, a 3D device you can
+                            turn, and a billing screen you can try right in the browser.</p>
+                        <ul class="tags"><li>Paid internship</li><li>3D</li><li>Responsive</li></ul>
+                        <div class="project-actions">
+                            <a class="btn primary" href="https://palarsoft.online/" target="_blank" rel="noopener noreferrer">Visit palarsoft.online</a>
+                            <button class="btn ghost" type="button" data-ask="Explain what you built at Palarsoft Internet.">Ask Devan</button>
+                        </div>
+                    </article>
+
                     <article class="project" data-project="blog">
-                        <img src="project-blog.jpg" alt="Client blog platform" class="project-shot" loading="lazy" width="1200" height="675">
-                        <p class="project-kind">Palarsoft internship · Client work</p>
-                        <h3>Client blog platform</h3>
-                        <p>A production-ready multi-page blog built during my paid internship at Palarsoft Internet
-                            Pvt. Ltd., with a clean UI, modular styles and a responsive layout.</p>
+                        <img src="project-blog.jpg" alt="Client blog site from the Palarsoft internship" class="project-shot" loading="lazy" width="1200" height="675">
+                        <p class="project-kind">Paid internship · Client work</p>
+                        <h3>Client blog sites</h3>
+                        <p>Multi-page blog sites for Palarsoft's clients: responsive layouts, modular CSS, HeyGen
+                            avatar videos built into the pages, and fixes from client feedback.</p>
                         <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li></ul>
                         <div class="project-actions">
                             <button class="btn primary" type="button" data-open="certificate">View internship certificate</button>
@@ -305,8 +334,14 @@
                     </li>
                     <li>
                         <p class="tl-when">Ongoing</p>
-                        <h3>Freelance web developer</h3>
-                        <p>Websites for Avichal Techno Labs and Vidhyasthali Library.</p>
+                        <h3>Client websites</h3>
+                        <p>Avichal Techno Labs and Vidhyasthali Library are live. Shree Falodi Finpro and a café
+                            site are in progress.</p>
+                    </li>
+                    <li>
+                        <p class="tl-when">Ongoing</p>
+                        <h3>Maker · NextTool</h3>
+                        <p>My personal project: 30+ free browser tools for PDFs, images and resumes at nexttool.in.</p>
                     </li>
                     <li>
                         <p class="tl-when">YouTube</p>
@@ -499,7 +534,7 @@
                         <div class="starters">
                             <button class="starter" type="button" data-prompt="Tell me about Orbnet. What is it, how did you found it, and what have you achieved?">What is Orbnet?</button>
                             <button class="starter" type="button" data-prompt="What did you build and deliver during your paid internship at Palarsoft?">The Palarsoft internship</button>
-                            <button class="starter" type="button" data-prompt="What freelance projects have you done?">Freelance work</button>
+                            <button class="starter" type="button" data-prompt="What client projects have you done?">Client work</button>
                             <button class="starter" type="button" data-prompt="What are your core technical skills, programming languages, and AI tools?">Skills, C++ and DSA</button>
                             <button class="starter" type="button" data-prompt="Tell me about Hackathon Paradise.">Hackathon Paradise</button>
                             <button class="starter" type="button" data-prompt="How can I hire or contact you?">How to reach him</button>
@@ -637,8 +672,8 @@
     </div>
 
     <script src="background.js?v=24"></script>
-    <script src="devan.js?v=24"></script>
-    <script src="script.js?v=24"></script>
+    <script src="devan.js?v=25"></script>
+    <script src="script.js?v=25"></script>
 </body>
 
 </html>

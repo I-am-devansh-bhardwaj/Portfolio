@@ -6,14 +6,19 @@ B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota), founder of [Orbnet](h
 
 ## The page
 
-A single scrolling page with a light, editorial look:
+A single scrolling page with a light, editorial look, Google-colour shapes and hand-drawn spot illustrations:
 
 - **Hero**: floating tiles for GitHub, YouTube, email and LinkedIn around my photo, which drift toward the pointer
-- **Selected work**: Orbnet, the Shree Falodi Finpro, Avichal Techno Labs and Vidhyasthali Library websites, a client blog platform from my Palarsoft internship, and Hackathon Paradise
+- **Work**, sorted into five groups you can filter:
+  - **Our platform**: [Orbnet](https://orbnet.in) and Hackathon Paradise
+  - **Client projects**: [Avichal Techno Labs](https://avichaltechnolabs.com/) and [Vidhyasthali Library](https://www.vidhyasthalilibrary.online/)
+  - **Personal project**: [NextTool](https://www.nexttool.in/)
+  - **In progress**: Shree Falodi Finpro and a café website
+  - **Internship** (paid): the [Palarsoft](https://palarsoft.online/) website and blog sites for clients
 - **About**, **Experience**, **Algorithm Soft** (my YouTube channel), **Skills** and **Contact**
 - **Ask Devan**: a chat with Devan, my AI twin, who answers questions about my work in my own words, tailored for a recruiter, engineer, founder or creator. Its suggestions jump to the right project or open the certificate and poster.
 
-Shree Falodi Finpro is a client's website, so it is shown with screenshots only and not linked.
+Shree Falodi Finpro is a client's website that's still being built, so it is shown with screenshots only and not linked.
 
 ## Bonus: Devansh OS
 
