@@ -1,147 +1,15 @@
 /**
  * DEVANSH OS — portfolio
  * A small desktop in the browser: windows, a dock, Spotlight, a terminal, and
- * Devan, the AI twin whose hand-written answers are matched to questions by a
- * keyword scorer (see INTENT MATCHING).
+ * Devan, the AI twin whose hand-written answers live in devan.js (shared with
+ * the main portfolio page).
  */
 
 (function () {
     'use strict';
 
-    // ===================================================================
-    // WRITTEN ANSWERS
-    // ===================================================================
-    const KNOWLEDGE_BASE = {
-        email: "devanshbhardwaj375@gmail.com",
-
-        about: `I'm a second-year B.Tech CSE student at Global Institute of Technology (GIT), Jaipur, affiliated to Rajasthan Technical University (RTU), Kota. In my first year I started **Orbnet**, an internship discovery platform for students, and signed Avichal Techno Labs as our first paying client. I also spent three months as a paid frontend developer intern at **Palarsoft Internet Pvt. Ltd.**, building client websites and working on AI video pipelines, and I build websites as a freelancer.
-
-Right now most of my spare time goes into data structures and algorithms in C++.`,
-
-        orbnet: `**Orbnet** — founder and lead developer, May 2026 to now.
-
-- An internship discovery platform for students that also helps early-stage startups find talent.
-- It tracks the career pages of 80+ companies and brings every internship, trainee and entry-level role into one list, refreshed every 6 hours.
-- Avichal Techno Labs signed on as our first paying partner.
-- I run it end to end: building the platform, deploying it, onboarding users and running the Google Ads campaigns.
-- Organised **Hackathon Paradise**, a 12-hour online hackathon with a ₹10K prize pool.
-- Live at [orbnet.in](https://orbnet.in)
-
-Why I started it: in first year I watched classmates who wanted real experience struggle to find internships that taught them anything. Orbnet connects them with startups that need the help.`,
-
-        palarsoft: `**Palarsoft Internet Pvt. Ltd.** — frontend developer intern, April to June 2026. Paid and remote.
-
-- Built responsive multi-page client blog websites from scratch with HTML, CSS, JavaScript and Bootstrap.
-- Integrated HeyGen AI avatar videos into client landing pages and marketing material.
-- Maintained production code and fixed UI issues from client feedback.
-
-The certificate is issued and verified under the Ministry of Corporate Affairs (MCA), Government of India. It's in the Certificate app if you want to see it.`,
-
-        avichal: `**Avichal Techno Labs website** — freelance project. [avichaltechnolabs.com](https://avichaltechnolabs.com/)
-
-I built the website for Avichal Techno Labs, a software company in Jaipur that makes websites, mobile apps and custom software for businesses.
-
-Avichal Techno Labs was also Orbnet's first paying partner.`,
-
-        library: `**Vidhyasthali Library** — freelance project. [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
-
-I designed and built the website for Vidhyasthali Library, a library and reading hall for students in Barmer, Rajasthan.
-
-- Shows off the 32+ desk AC reading hall to students looking for a place to study.
-- 12+ classic Hindi and English books students can read online for free. No sign-up.
-- Mobile-first layout that loads quickly, built with plain HTML, CSS and JavaScript, with care for typography and SEO.`,
-
-        freelance: `I take on freelance website projects. Two I've shipped:
-
-- **Avichal Techno Labs** — website for a software company in Jaipur. [avichaltechnolabs.com](https://avichaltechnolabs.com/)
-- **Vidhyasthali Library** — website for a library and reading hall in Barmer. [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
-
-Need a website? [Email me](mailto:devanshbhardwaj375@gmail.com).`,
-
-        skills: `What I work with:
-
-- **Frontend:** HTML, CSS (grid, flexbox, animation), JavaScript (ES6+), Bootstrap 5
-- **Problem solving:** C and C++, data structures and algorithms
-- **Media:** HeyGen, DaVinci Resolve 19, Canva, prompt engineering
-- **Tools:** Git and GitHub, VS Code, MongoDB basics, Google Ads
-
-Right now I'm working through DSA in C++ alongside my B.Tech coursework.`,
-
-        creative: `**Algorithm Soft** is a YouTube channel where I make educational programming videos.
-
-A few videos:
-
-- [The truth of AI with @SidTheITGuy](https://www.youtube.com/watch?v=8cXKNMIJSi8) (14:29)
-- [AI will not replace all programmers and jobs](https://www.youtube.com/watch?v=yzb_Qfwg02w) (7:20)
-- [Best tips to earn money from coding as a student](https://www.youtube.com/watch?v=HskskuRby7s) (2:30)
-- [How to eat food in a FAANG company with the help of DSA](https://www.youtube.com/watch?v=iPamLrQiiwY) (8:07)
-
-Watch the rest at [youtube.com/@algorithmsoft](https://www.youtube.com/@algorithmsoft)`,
-
-        hackathon: `**Hackathon Paradise** — a hackathon I organised through Orbnet on 11 October.
-
-- 100% online, 12 hours, teams of 1–4.
-- Three rounds: PPT round, prototype, then a mega final. Open innovation alongside set problem statements.
-- ₹10K prize pool: ₹7,000 and goodies for first, a gaming mouse and gear for second, goodies for third.
-- Entry was ₹200 per team.
-- Sponsored by nexttool.in, Palarsoft Internet Pvt. Ltd., Unauthorized Production and The Darbar.
-
-As the organiser I set up registration, wrote the problem statements and submission guidelines, and coordinated teams, mentors and judging.`,
-
-        certificate: `**Internship certificate — Palarsoft Internet Pvt. Ltd.**
-
-Frontend developer intern, three-month paid programme. The certificate is recognised under the Ministry of Corporate Affairs (MCA), Government of India.
-
-You can view the full-resolution copy and download it in the Certificate app.`,
-
-        projects: `Things I've shipped:
-
-1. **Orbnet** — my startup: internship discovery, with Avichal Techno Labs as first partner. [orbnet.in](https://orbnet.in)
-2. **Avichal Techno Labs** — freelance website for a software company in Jaipur. [avichaltechnolabs.com](https://avichaltechnolabs.com/)
-3. **Vidhyasthali Library** — freelance website for a library and reading hall in Barmer. [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
-4. **Client blog platform** — multi-page blog built during my Palarsoft internship.
-5. **Algorithm Soft** — a YouTube channel with educational programming videos. [youtube.com/@algorithmsoft](https://www.youtube.com/@algorithmsoft)
-
-Screenshots and links are in the Projects app.`,
-
-        contact: `Email is the quickest way to reach me.
-
-- Email: [devanshbhardwaj375@gmail.com](mailto:devanshbhardwaj375@gmail.com)
-- LinkedIn: [devansh-bhardwaj](https://www.linkedin.com/in/devansh-bhardwaj-b82632324/)
-- GitHub: [I-am-devansh-bhardwaj](https://github.com/I-am-devansh-bhardwaj)
-- Startup: [orbnet.in](https://orbnet.in)
-- YouTube: [@algorithmsoft](https://www.youtube.com/@algorithmsoft)
-- Based in Jaipur, Rajasthan, India
-
-I'm open to frontend roles, internships and collaborations.`,
-
-        resume: `The short version:
-
-- **Education:** B.Tech CSE, second year — Global Institute of Technology (GIT), Jaipur, affiliated to RTU Kota
-- **Experience:** paid frontend developer intern, Palarsoft Internet Pvt. Ltd. (MCA-recognised certificate)
-- **Startup:** founder and developer, Orbnet ([orbnet.in](https://orbnet.in))
-- **Freelance:** websites for Avichal Techno Labs and Vidhyasthali Library
-- **Stack:** HTML, CSS, JavaScript, Bootstrap, C++, HeyGen, DaVinci Resolve`,
-
-        greeting: `Hey, I'm **Devan**, Devansh's AI twin. I answer as him, using words he wrote himself.
-
-Ask me about Orbnet, the Palarsoft internship, his freelance work, Algorithm Soft, Hackathon Paradise, or how DSA in C++ is going.`,
-
-        devan: `I'm **Devan**, Devansh Bhardwaj's AI twin. Think of me as a version of him you can talk to any time.
-
-Ask me anything about his work and I'll answer in his voice: his startup Orbnet, his internship at Palarsoft, the websites he's built, his YouTube channel, or how to get in touch.
-
-This whole site is **Devansh OS**: every app on the desktop is a part of his portfolio. Every answer is written by Devansh himself, so what you read is exactly what he'd tell you.`,
-
-        overview: `I'm a second-year B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota). I founded Orbnet ([orbnet.in](https://orbnet.in)), did a paid frontend internship at Palarsoft, and build websites as a freelancer, including [avichaltechnolabs.com](https://avichaltechnolabs.com/) and [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/).
-
-Some things you could ask about:
-
-- how Orbnet got its first paying partner
-- what I shipped at Palarsoft
-- where I'm at with C++ and DSA
-- how to get in touch`
-    };
+    // Answers, matching and chips live in devan.js, shared with the main portfolio page
+    const KNOWLEDGE_BASE = window.DevanBrain.KNOWLEDGE_BASE;
 
     // ===================================================================
     // UTILITIES
@@ -899,123 +767,35 @@ Some things you could ask about:
     });
 
     // ===================================================================
-    // INTENT MATCHING & RESPONSES
-    // Each intent scores the question by whole-word matches. Specific names
-    // ("heygen", "palarsoft") weigh 3, topic words 2, loose words 1, and the
-    // highest total wins — so "experience as a hackathon organiser" lands on
-    // the hackathon answer instead of whichever generic word matched first.
+    // DEVAN: answers come from devan.js; here the chip actions open OS apps
     // ===================================================================
-    const INTENTS = [
-        { id: 'certificate', terms: [[3, 'certificates?', 'mca', 'credentials?'], [2, 'verif(y|ied|ication)', 'proof']] },
-        { id: 'avichal', terms: [[4, 'avichal', 'avichaltechnolabs', 'techno labs']] },
-        { id: 'library', terms: [[3, 'vidhyasthali', 'library', 'barmer'], [1, 'books?', 'reading']] },
-        { id: 'freelance', terms: [[3, 'freelanc\\w*', 'clients?', 'client work'], [2, 'websites?', 'hire you for']] },
-        { id: 'creative', terms: [[3, 'algorithm soft', 'youtube', 'yt', 'channel'], [2, 'videos?', 'creative']] },
-        { id: 'hackathon', terms: [[3, 'hackathons?', 'paradise'], [2, 'organi[sz](er|ing|e|ed)', 'leadership', 'events?', 'prizes?', 'sponsors?', 'competition'], [1, 'lead']] },
-        { id: 'orbnet', terms: [[3, 'orbnet'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*', 'partner']] },
-        { id: 'palarsoft', terms: [[3, 'palarsoft'], [2, 'internships?', 'intern', 'experience', 'jobs?', 'career', 'employment'], [1, 'professional', 'company']] },
-        { id: 'contact', terms: [[3, 'contact', 'hire', 'hiring', 'email', 'linkedin', 'github', 'get in touch'], [2, 'reach', 'collaborat\\w*', 'message', 'available', 'repos?']] },
-        { id: 'resume', terms: [[3, 'resume', 'cv']] },
-        { id: 'skills', terms: [[3, 'skills?', 'stack', 'heygen', 'davinci', 'canva', 'prompt engineering', 'c\\+\\+', 'dsa', 'javascript', 'html', 'css', 'bootstrap', 'mongo(db)?', 'data structures'], [2, 'tech(nical|nologies|nology)?', 'languages?', 'algorithms?', 'coding', 'programming', 'tools']] },
-        { id: 'projects', terms: [[3, 'projects?', 'shipped', 'showcase'], [1, 'built', 'build', 'work', 'made', 'apps?', 'live']] },
-        { id: 'about', terms: [[3, 'about (yourself|you)', 'who are you', 'bio', 'yourself'], [2, 'background', 'college', 'education', 'degree', 'university', 'git jaipur', 'rtu', 'kota', 'story', 'journey'], [1, 'studying', 'student', 'devansh', 'him', 'he']] },
-        { id: 'overview', terms: [[3, 'overview', 'summary', 'portfolio', 'everything']] },
-        { id: 'devan', terms: [[4, 'devan', 'what is this', 'are you (an )?(ai|bot|robot|real|human)', 'chat ?bot', 'ai twin', 'how does this work', 'devansh os', 'operating system'], [2, 'who am i talking to', 'are you devansh']] }
-    ];
+    const ACTION_HANDLERS = {
+        projects: () => openApp('projects'),
+        'project:orbnet': () => openProject('orbnet'),
+        'project:finpro': () => openProject('finpro'),
+        'project:avichal': () => openProject('avichal'),
+        'project:library': () => openProject('library'),
+        certificate: () => openApp('certificate'),
+        'certificate-full': () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate'),
+        poster: () => openLightbox('hackathon-paradise.jpg', 'Hackathon Paradise poster'),
+        hackathon: () => openApp('hackathon'),
+        skills: () => openApp('skills'),
+        youtube: () => openApp('youtube'),
+        contact: () => openApp('contact')
+    };
 
-    // Compile once: each term becomes a whole-word, case-insensitive regex
-    INTENTS.forEach(intent => {
-        intent.matchers = [];
-        intent.terms.forEach(([weight, ...words]) => {
-            words.forEach(w => intent.matchers.push({ weight, re: new RegExp(`(^|[^a-z0-9+])${w}(?![a-z0-9])`, 'i') }));
-        });
+    const CHIPS = {};
+    Object.entries(window.DevanBrain.CHIPS).forEach(([id, chip]) => {
+        CHIPS[id] = chip.action
+            ? { label: chip.label, action: () => (ACTION_HANDLERS[chip.action] || (() => openApp('projects')))() }
+            : chip;
     });
-
-    function detectIntent(query) {
-        const q = query.toLowerCase().replace(/[’']/g, '').trim();
-        let best = null;
-        let bestScore = 0;
-        INTENTS.forEach(intent => {
-            const score = intent.matchers.reduce((sum, m) => sum + (m.re.test(q) ? m.weight : 0), 0);
-            if (score > bestScore) {
-                best = intent.id;
-                bestScore = score;
-            }
-        });
-        if (!best && /^(hi|hii+|hello|hey|heya|namaste|yo|sup|greetings|hola)\b/.test(q)) return 'greeting';
-        return best;
-    }
-
-    const PERSPECTIVE_NOTES = {
-        Engineer: "> From the engineering side: semantic HTML, CSS that stays maintainable as a site grows, plain JavaScript where a framework isn't needed, and getting time and space complexity right in C++.",
-        Founder: "> From the founder side: ship early, listen to users, and land real partners — Avichal Techno Labs was the first. The rest follows from that.",
-        Creator: "> From the creator side: I also run Algorithm Soft, a YouTube channel where I make educational programming videos."
-    };
-
-    const CHIPS = {
-        about: { label: "About me", query: "Tell me about yourself and your background." },
-        orbnet: { label: "Orbnet", query: "Tell me about Orbnet." },
-        palarsoft: { label: "Palarsoft internship", query: "What did you do at Palarsoft?" },
-        library: { label: "Vidhyasthali Library", query: "Show me the Vidhyasthali Library project." },
-        freelance: { label: "Freelance work", query: "What freelance projects have you done?" },
-        creative: { label: "Algorithm Soft (YouTube)", query: "Tell me about your YouTube channel, Algorithm Soft." },
-        skills: { label: "Skills", query: "What are your core technical skills?" },
-        projects: { label: "All projects", query: "Show me all your projects." },
-        contact: { label: "Contact", query: "How can I contact you?" },
-        hackathon: { label: "Hackathon Paradise", query: "Tell me about Hackathon Paradise." },
-        projectsApp: { label: "Open Projects", action: () => openApp('projects') },
-        orbnetApp: { label: "Open in Projects", action: () => openProject('orbnet') },
-        avichalApp: { label: "Open in Projects", action: () => openProject('avichal') },
-        libraryApp: { label: "Open in Projects", action: () => openProject('library') },
-        certificateApp: { label: "Open certificate", action: () => openApp('certificate') },
-        certificateFull: { label: "View full size", action: () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate') },
-        viewPoster: { label: "View poster", action: () => openLightbox('hackathon-paradise.jpg', 'Hackathon Paradise poster') },
-        hackathonApp: { label: "Event details", action: () => openApp('hackathon') },
-        skillsApp: { label: "Open Skills", action: () => openApp('skills') },
-        youtubeApp: { label: "Watch videos", action: () => openApp('youtube') },
-        contactApp: { label: "Open Contact", action: () => openApp('contact') },
-        visitOrbnet: { label: "Visit orbnet.in", url: "https://orbnet.in" },
-        visitAvichal: { label: "Visit avichaltechnolabs.com", url: "https://avichaltechnolabs.com/" },
-        visitLibrary: { label: "Visit the library site", url: "https://www.vidhyasthalilibrary.online/" },
-        visitYoutube: { label: "Visit the channel", url: "https://www.youtube.com/@algorithmsoft" },
-        email: { label: "Send an email", url: "mailto:devanshbhardwaj375@gmail.com" },
-        linkedin: { label: "LinkedIn", url: "https://www.linkedin.com/in/devansh-bhardwaj-b82632324/" },
-        github: { label: "GitHub", url: "https://github.com/I-am-devansh-bhardwaj" }
-    };
-
-    const RESPONSES = {
-        greeting: ['about', 'orbnet', 'freelance', 'projects'],
-        devan: ['about', 'projects', 'contact'],
-        orbnet: ['visitOrbnet', 'orbnetApp', 'hackathon'],
-        avichal: ['visitAvichal', 'avichalApp', 'freelance'],
-        palarsoft: ['certificateApp', 'orbnet', 'skills'],
-        certificate: ['certificateFull', 'palarsoft'],
-        library: ['visitLibrary', 'libraryApp', 'freelance'],
-        freelance: ['visitAvichal', 'visitLibrary', 'email'],
-        projects: ['projectsApp', 'freelance', 'creative'],
-        skills: ['skillsApp', 'projects', 'palarsoft'],
-        creative: ['youtubeApp', 'visitYoutube', 'about'],
-        hackathon: ['viewPoster', 'hackathonApp', 'orbnet'],
-        about: ['orbnet', 'palarsoft', 'freelance'],
-        contact: ['email', 'linkedin', 'github'],
-        resume: ['certificateApp', 'email'],
-        overview: ['about', 'projects', 'certificateApp', 'contact']
-    };
 
     let currentAudience = 'Recruiter';
 
     function buildReply(query) {
-        const intent = detectIntent(query);
-        const key = intent && KNOWLEDGE_BASE[intent] ? intent : 'overview';
-
-        let text = KNOWLEDGE_BASE[key];
-        if (!intent) {
-            text = "I haven't written an answer for that one yet, so here's the short version.\n\n" + text;
-        }
-        const note = PERSPECTIVE_NOTES[currentAudience];
-        if (note && !['contact', 'greeting', 'devan'].includes(key)) text += '\n\n' + note;
-
-        return { text, chips: RESPONSES[key].map(id => CHIPS[id]) };
+        const result = window.DevanBrain.reply(query, currentAudience);
+        return { text: result.text, chips: result.chips.map(id => CHIPS[id]).filter(Boolean) };
     }
 
     // ===================================================================
@@ -1380,7 +1160,7 @@ Some things you could ask about:
 
     const DIRS = {
         '~': ['About.txt', 'Projects/', 'Experience/', 'Algorithm-Soft/', 'Skills.txt', 'Contact.vcf', 'Certificate.jpg', 'Hackathon-Paradise.jpg'],
-        '~/Projects': ['orbnet/', 'avichal/', 'library/', 'blog/', 'hackathon/', 'youtube/'],
+        '~/Projects': ['orbnet/', 'finpro/', 'avichal/', 'library/', 'blog/', 'hackathon/', 'youtube/'],
         '~/Experience': ['orbnet.md', 'hackathon-paradise.md', 'palarsoft.md', 'freelance.md', 'education.md'],
         '~/Algorithm-Soft': Object.keys(VIDEOS)
     };
@@ -1390,7 +1170,7 @@ Some things you could ask about:
         about: 'about', projects: 'projects', experience: 'experience', youtube: 'youtube', 'algorithm-soft': 'youtube',
         hackathon: 'hackathon', certificate: 'certificate', skills: 'skills', contact: 'contact', mail: 'contact',
         devan: 'devan', settings: 'settings', terminal: 'terminal',
-        orbnet: ['project', 'orbnet'], avichal: ['project', 'avichal'], library: ['project', 'library'], blog: ['project', 'blog']
+        orbnet: ['project', 'orbnet'], finpro: ['project', 'finpro'], avichal: ['project', 'avichal'], library: ['project', 'library'], blog: ['project', 'blog']
     };
 
     const FILES = {
@@ -1650,6 +1430,7 @@ Some things you could ask about:
         { label: 'Terminal', app: 'terminal', kw: 'shell command line' },
         { label: 'Settings', app: 'settings', kw: 'photo sound motion preferences' },
         { label: 'Orbnet', app: 'projects', project: 'orbnet', sub: 'Project', kw: 'startup internship platform' },
+        { label: 'Shree Falodi Finpro', app: 'projects', project: 'finpro', sub: 'Project', kw: 'client website loan kota' },
         { label: 'Avichal Techno Labs', app: 'projects', project: 'avichal', sub: 'Project', kw: 'freelance website' },
         { label: 'Vidhyasthali Library', app: 'projects', project: 'library', sub: 'Project', kw: 'freelance website barmer' },
         { label: 'Client blog platform', app: 'projects', project: 'blog', sub: 'Project', kw: 'palarsoft internship' },

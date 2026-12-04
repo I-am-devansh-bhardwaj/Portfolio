@@ -1,0 +1,290 @@
+/**
+ * DEVANSH BHARDWAJ — portfolio page
+ * Live Jaipur clock, scroll reveals, the floating hero tiles, the image
+ * viewer and "Ask Devan" (answers come from devan.js, shared with Devansh OS).
+ */
+
+(function () {
+    'use strict';
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const brain = window.DevanBrain;
+
+    // ===================================================================
+    // CLOCK: always Jaipur time, wherever the visitor is
+    // ===================================================================
+    function tick() {
+        const time = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+        $$('#localTime, #footTime').forEach(el => { el.textContent = time; });
+    }
+    tick();
+    setInterval(tick, 15000);
+
+    // ===================================================================
+    // SCROLL REVEALS & ACTIVE MENU ITEM
+    // ===================================================================
+    const reveals = $$('.reveal');
+    if ('IntersectionObserver' in window && !reduceMotion) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        reveals.forEach(el => io.observe(el));
+    } else {
+        reveals.forEach(el => el.classList.add('in'));
+    }
+
+    const navLinks = $$('.pill-nav a');
+    const sections = ['work', 'about', 'contact'].map(id => document.getElementById(id));
+    function syncNav() {
+        const y = window.scrollY + window.innerHeight * 0.35;
+        let current = null;
+        sections.forEach(sec => { if (sec && sec.offsetTop <= y) current = sec.id; });
+        // About covers the sections between it and Contact
+        navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === current));
+    }
+    window.addEventListener('scroll', syncNav, { passive: true });
+    syncNav();
+
+    // ===================================================================
+    // HERO TILES: drift toward the pointer
+    // ===================================================================
+    const blobs = $$('.blob');
+    if (finePointer && !reduceMotion) {
+        let frame = 0;
+        window.addEventListener('pointermove', (e) => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                blobs.forEach(blob => {
+                    const r = blob.getBoundingClientRect();
+                    const dx = e.clientX - (r.left + r.width / 2);
+                    const dy = e.clientY - (r.top + r.height / 2);
+                    const dist = Math.hypot(dx, dy);
+                    const pull = Math.max(0, 1 - dist / 380) * 0.16;
+                    blob.style.setProperty('--mx', (dx * pull).toFixed(1) + 'px');
+                    blob.style.setProperty('--my', (dy * pull).toFixed(1) + 'px');
+                });
+            });
+        }, { passive: true });
+    }
+
+    // ===================================================================
+    // IMAGE VIEWER
+    // ===================================================================
+    const lightbox = $('#lightbox');
+    const lightboxImg = $('#lightboxImg');
+    let lightboxReturn = null;
+
+    function openLightbox(src, alt) {
+        lightboxReturn = document.activeElement;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        lightbox.hidden = false;
+        $('#lightboxClose').focus();
+    }
+
+    function closeLightbox() {
+        lightbox.hidden = true;
+        if (lightboxReturn && lightboxReturn.focus) lightboxReturn.focus();
+    }
+
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.closest('#lightboxClose')) closeLightbox();
+    });
+
+    // ===================================================================
+    // COPY EMAIL
+    // ===================================================================
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+        }
+        return legacyCopy(text);
+    }
+
+    function legacyCopy(text) {
+        return new Promise((resolve, reject) => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy') ? resolve() : reject(new Error('copy failed'));
+            } catch (err) {
+                reject(err);
+            } finally {
+                ta.remove();
+            }
+        });
+    }
+
+    const copyBtn = $('#copyEmail');
+    copyBtn.addEventListener('click', () => {
+        copyText(brain.KNOWLEDGE_BASE.email)
+            .then(() => { copyBtn.textContent = 'Copied'; })
+            .catch(() => { copyBtn.textContent = 'Copy failed'; })
+            .finally(() => setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800));
+    });
+
+    // ===================================================================
+    // ASK DEVAN
+    // ===================================================================
+    const panel = $('#devanPanel');
+    const fab = $('#devanFab');
+    const chat = $('#devanChat');
+    const stream = $('#devanStream');
+    const welcome = $('#devanWelcome');
+    const form = $('#devanForm');
+    const input = $('#devanPrompt');
+    const sendBtn = form.querySelector('.send');
+    const audience = $('#audience');
+    let busy = false;
+
+    function openDevan() {
+        panel.hidden = false;
+        fab.setAttribute('aria-expanded', 'true');
+        if (finePointer) setTimeout(() => input.focus({ preventScroll: true }), 60);
+    }
+
+    function closeDevan() {
+        panel.hidden = true;
+        fab.setAttribute('aria-expanded', 'false');
+        fab.focus({ preventScroll: true });
+    }
+
+    $('#devanClose').addEventListener('click', closeDevan);
+
+    // Chip actions: on this page they scroll to the matching part, or open an image
+    function scrollToEl(el) {
+        if (!el) return;
+        if (window.innerWidth <= 600) closeDevan();
+        el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        if (el.classList.contains('work-card')) {
+            el.classList.add('flash');
+            setTimeout(() => el.classList.remove('flash'), 1600);
+        }
+    }
+
+    const ACTIONS = {
+        projects: () => scrollToEl($('#work')),
+        'project:orbnet': () => scrollToEl($('#work-orbnet')),
+        'project:finpro': () => scrollToEl($('#work-finpro')),
+        'project:avichal': () => scrollToEl($('#work-avichal')),
+        'project:library': () => scrollToEl($('#work-library')),
+        certificate: () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate'),
+        'certificate-full': () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate'),
+        poster: () => openLightbox('hackathon-paradise.jpg', 'Hackathon Paradise poster'),
+        hackathon: () => scrollToEl($('#work-hackathon')),
+        skills: () => scrollToEl($('#skills')),
+        youtube: () => scrollToEl($('#youtube')),
+        contact: () => scrollToEl($('#contact'))
+    };
+
+    function scrollChat(force) {
+        const distance = chat.scrollHeight - chat.scrollTop - chat.clientHeight;
+        if (force || distance < 140) chat.scrollTop = chat.scrollHeight;
+    }
+
+    function ask(question) {
+        const q = (question || '').trim();
+        if (!q || busy) return;
+        busy = true;
+        sendBtn.disabled = true;
+        welcome.classList.add('hidden');
+
+        const userMsg = document.createElement('div');
+        userMsg.className = 'msg-user';
+        userMsg.textContent = q;
+        stream.appendChild(userMsg);
+        input.value = '';
+        scrollChat(true);
+
+        const result = brain.reply(q, audience.value);
+        const msg = document.createElement('div');
+        msg.className = 'msg-devan';
+        msg.innerHTML = '<span class="text"></span><span class="typing"></span>';
+        stream.appendChild(msg);
+        const textEl = msg.querySelector('.text');
+        const raw = result.text;
+        let i = 0;
+
+        const finish = () => {
+            msg.querySelector('.typing').remove();
+            textEl.innerHTML = brain.formatMarkdown(raw);
+            const chips = document.createElement('div');
+            chips.className = 'reply-chips';
+            result.chips.forEach(id => {
+                const chip = brain.CHIPS[id];
+                if (!chip) return;
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'reply-chip';
+                b.textContent = chip.label;
+                b.addEventListener('click', () => {
+                    if (chip.url) {
+                        if (chip.url.startsWith('mailto:')) window.location.href = chip.url;
+                        else window.open(chip.url, '_blank', 'noopener');
+                    } else if (chip.action) {
+                        (ACTIONS[chip.action] || ACTIONS.projects)();
+                    } else if (chip.query) {
+                        ask(chip.query);
+                    }
+                });
+                chips.appendChild(b);
+            });
+            msg.appendChild(chips);
+            busy = false;
+            sendBtn.disabled = false;
+            scrollChat();
+        };
+
+        const step = () => {
+            if (reduceMotion || i >= raw.length) return finish();
+            i = Math.min(raw.length, i + (raw.length > 900 ? 6 : 4));
+            textEl.innerHTML = brain.formatMarkdown(raw.slice(0, i));
+            scrollChat();
+            setTimeout(step, 12);
+        };
+        setTimeout(step, 220);
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        ask(input.value);
+    });
+
+    $$('.starters button').forEach(b => b.addEventListener('click', () => ask(b.dataset.q)));
+
+    // ===================================================================
+    // CLICK ROUTING: [data-devan-open], [data-ask], [data-zoom]
+    // ===================================================================
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-devan-open]')) {
+            openDevan();
+            return;
+        }
+        const askBtn = e.target.closest('[data-ask]');
+        if (askBtn) {
+            openDevan();
+            ask(askBtn.dataset.ask);
+            return;
+        }
+        const zoom = e.target.closest('[data-zoom]');
+        if (zoom) openLightbox(zoom.dataset.zoom, zoom.dataset.alt || '');
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!lightbox.hidden) closeLightbox();
+        else if (!panel.hidden) closeDevan();
+    });
+})();

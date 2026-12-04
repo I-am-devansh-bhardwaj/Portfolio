@@ -457,8 +457,11 @@ kbd {
     box-shadow: var(--pop-shadow);
 }
 
-.os-menu button {
+.os-menu button,
+.os-menu a {
     width: 100%;
+    color: inherit;
+    text-decoration: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -468,7 +471,9 @@ kbd {
 }
 
 .os-menu button:hover,
-.os-menu button:focus-visible {
+.os-menu button:focus-visible,
+.os-menu a:hover,
+.os-menu a:focus-visible {
     background: var(--accent);
     color: #fff;
     outline: none;
