@@ -13,7 +13,7 @@ A single scrolling page with a light, editorial look, Google-colour shapes and h
 - **Work**, sorted into five groups you can filter:
   - **Our platform**: [Orbnet](https://orbnet.in) (MSME registered, Udyam UDYAM-RJ-17-0709210; [LinkedIn](https://www.linkedin.com/company/116884240/), [Instagram](https://www.instagram.com/orbnet.in/)) and Hackathon Paradise
   - **Client projects**: [Avichal Techno Labs](https://avichaltechnolabs.com/) and [Vidhyasthali Library](https://www.vidhyasthalilibrary.online/)
-  - **In progress**: Shree Falodi Finpro (front end) and a clothing brand website (confidential, so no name or link); a café website is up next
+  - **In progress**: Nxtsip, an online store for a water brand with 3D (I did the e-commerce side; not linked until launch), Shree Falodi Finpro (front end) and a clothing brand website (confidential, so no name or link)
   - **Personal project**: [NextTool](https://www.nexttool.in/)
   - **Internship** (paid): the [Palarsoft](https://palarsoft.online/) website and blog sites for clients
 - **About**, **Experience**, **Algorithm Soft** (my YouTube channel), **Skills** and **Contact**

@@ -269,7 +269,7 @@
         'project:library': () => scrollToEl($('#work-library')),
         'project:nexttool': () => scrollToEl($('#work-nexttool')),
         'project:palarsoft': () => scrollToEl($('#work-palarsoft')),
-        'project:cafe': () => scrollToEl($('#work-cafe')),
+        'project:nxtsip': () => scrollToEl($('#work-nxtsip')),
         'project:clothing': () => scrollToEl($('#work-clothing')),
         progress: () => scrollToEl($('#group-progress')),
         certificate: () => openLightbox('palarsoft-certificate.jpg', 'Palarsoft internship certificate'),

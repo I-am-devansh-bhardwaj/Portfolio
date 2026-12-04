@@ -1949,19 +1949,13 @@ code {
     50% { opacity: 0.35; transform: scale(0.7); }
 }
 
-/* café: drawing instead of a screenshot */
+/* drawings instead of screenshots (private or unreleased client work) */
 .work-shot.toon-shot {
     display: grid;
     place-items: center;
     background:
         radial-gradient(circle, rgba(234, 67, 53, 0.16) 1.6px, transparent 1.8px) 0 0 / 18px 18px,
         var(--g-yellow-soft);
-}
-
-.toon-shot .mug {
-    width: 42%;
-    height: auto;
-    animation: floaty 4.5s ease-in-out infinite;
 }
 
 /* ---------- about stats ---------- */
@@ -2063,7 +2057,6 @@ code {
     .group-num svg,
     .stat-shape,
     .marquee-track .sep,
-    .toon-shot .mug,
     .contact-toon,
     .pulse {
         animation: none;

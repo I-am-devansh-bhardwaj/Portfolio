@@ -68,7 +68,7 @@ I designed and built the website for Vidhyasthali Library, a library and reading
 - **Vidhyasthali Library**: reading hall in Barmer. Live at [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
 - **Shree Falodi Finpro**: loan advisory in Kota. In progress; I'm doing the front end.
 - **A clothing brand website**: in progress. It's confidential, so no name or link yet.
-- **A café website**: up next. The project hasn't started yet.
+- **Nxtsip**: online store for a water brand. In progress; I did all the e-commerce work.
 
 Need a website? [Email me](mailto:devanshbhardwaj375@gmail.com).`,
 
@@ -111,12 +111,25 @@ A free toolkit site with 30+ tools: merge and split PDFs, compress images, make 
 - Free, with no sign-up.
 - It was one of the sponsors of Hackathon Paradise.`,
 
+        nxtsip: `**Nxtsip**: client project, in progress.
+
+An online store for Nxtsip, a drinking water brand that sells by the case to homes, offices and shops. The site tells the brand's story in 3D and has a 3D bottle you can turn on every product page.
+
+My part was all the e-commerce work:
+- shop and product pages, sizes and stock
+- cart, coupons, free-delivery progress and wholesale discounts that apply on their own
+- checkout with Razorpay (UPI, cards, netbanking, wallets) or cash on delivery
+- an order page that tracks each order and lets the customer pay again if a payment failed
+- the admin panel for products, stock, prices, orders, payments and coupons
+
+Built with React, Node.js (Express) and MySQL. It hasn't launched yet, so I don't link it here.`,
+
         inprogress: `On my desk right now:
+
+- **Nxtsip**: online store for a water brand. I did all the e-commerce work: cart, coupons, checkout with Razorpay or cash on delivery, order tracking and the admin panel.
 
 - **Shree Falodi Finpro**: website for a loan advisory in Kota. I'm doing the front end. It's a client's site, so I don't show the design or link it.
 - **A clothing brand website**: being built now. The project is confidential and I don't have permission to show it yet, so I can't share the name, a link or screenshots.
-
-Up next: **a café website**. The project hasn't started yet.
 
 Screenshots go up here once they're live and I'm allowed to show them.`,
 
@@ -137,7 +150,8 @@ You can view the full-resolution copy and download it right here.`,
 - **Vidhyasthali Library**: [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
 
 **In progress**
-- **Shree Falodi Finpro** (front end) and a **clothing brand website** (confidential). A **café website** is up next.
+- **Nxtsip**: online store for a water brand, with 3D. I did all the e-commerce work.
+- **Shree Falodi Finpro** (front end) and a **clothing brand website** (confidential).
 
 **Personal project**
 - **NextTool**: 30+ free browser tools. [nexttool.in](https://www.nexttool.in/)
@@ -163,7 +177,7 @@ I'm open to full-stack roles, internships and collaborations.`,
 - **Education:** B.Tech CSE, second year, Global Institute of Technology (GIT), Jaipur, affiliated with RTU Kota
 - **Experience:** paid internship at Palarsoft Internet Pvt. Ltd., full-stack development on real projects (MCA-recognised certificate)
 - **Startup:** founder and developer, Orbnet ([orbnet.in](https://orbnet.in)), a registered MSME (UDYAM-RJ-17-0709210)
-- **Client work:** Avichal Techno Labs and Vidhyasthali Library (live); Shree Falodi Finpro (front end) and a clothing brand site (in progress); a café site up next
+- **Client work:** Avichal Techno Labs and Vidhyasthali Library (live); Nxtsip (e-commerce), Shree Falodi Finpro (front end) and a clothing brand site (in progress)
 - **Personal project:** NextTool ([nexttool.in](https://www.nexttool.in/))
 - **Stack:** HTML, CSS, JavaScript, Bootstrap, Node.js, Express, MongoDB, C++`,
 
@@ -201,7 +215,8 @@ Some things you could ask about:
         { id: 'library', terms: [[3, 'vidhyasthali', 'library', 'barmer'], [1, 'books?', 'reading']] },
         { id: 'nexttool', terms: [[4, 'nexttool', 'next tool', 'nexttool\\.in'], [3, 'personal projects?', 'side projects?'], [1, 'pdfs?', 'qr']] },
         { id: 'freelance', terms: [[3, 'freelanc\\w*', 'clients?', 'client work'], [2, 'websites?', 'hire you for']] },
-        { id: 'inprogress', terms: [[4, 'cafe', 'café', 'in progress', 'work in progress', 'upcoming', 'pipeline', 'cloth(ing|es)?', 'apparel', 'fashion', 'garments?', 't-?shirts?', 'confidential'], [3, 'working on', 'currently building', 'right now', 'cooking']] },
+        { id: 'nxtsip', terms: [[4, 'nxtsip', 'next ?sip', 'water brand', 'water bottles?', 'beverages?', 'drinking water'], [3, 'e-?commerce', 'ecom', 'online store', 'razorpay', 'checkout', 'payment gateway'], [1, 'cart', 'water']] },
+        { id: 'inprogress', terms: [[4, 'in progress', 'work in progress', 'upcoming', 'pipeline', 'cloth(ing|es)?', 'apparel', 'fashion', 'garments?', 't-?shirts?', 'confidential'], [3, 'working on', 'currently building', 'right now', 'cooking']] },
         { id: 'creative', terms: [[3, 'algorithm soft', 'youtube', 'yt', 'channel'], [2, 'videos?', 'creative']] },
         { id: 'hackathon', terms: [[3, 'hackathons?', 'paradise'], [2, 'organi[sz](er|ing|e|ed)', 'leadership', 'events?', 'prizes?', 'sponsors?', 'competition'], [1, 'lead']] },
         { id: 'orbnet', terms: [[3, 'orbnet', 'msme', 'udyam', 'registered company', 'company registration', 'instagram', 'insta'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*']] },
@@ -259,6 +274,8 @@ Some things you could ask about:
         contact: { label: "Contact", query: "How can I contact you?" },
         hackathon: { label: "Hackathon Paradise", query: "Tell me about Hackathon Paradise." },
         nexttool: { label: "NextTool", query: "Tell me about NextTool." },
+        nxtsip: { label: "Nxtsip", query: "Tell me about the Nxtsip website." },
+        nxtsipApp: { label: "Show the card", action: 'project:nxtsip' },
         inprogress: { label: "In progress", query: "What are you working on right now?" },
         projectsApp: { label: "See all work", action: 'projects' },
         orbnetApp: { label: "See screenshots", action: 'project:orbnet' },
@@ -295,7 +312,8 @@ Some things you could ask about:
         orbnet: ['visitOrbnet', 'orbnetLinkedin', 'orbnetInstagram', 'hackathon'],
         finpro: ['finproApp', 'inprogress', 'email'],
         nexttool: ['visitNexttool', 'nexttoolApp', 'projects'],
-        inprogress: ['progressApp', 'freelance', 'email'],
+        nxtsip: ['nxtsipApp', 'inprogress', 'email'],
+        inprogress: ['progressApp', 'nxtsip', 'email'],
         avichal: ['visitAvichal', 'avichalApp', 'freelance'],
         palarsoft: ['certificateApp', 'visitPalarsoft', 'palarsoftApp'],
         certificate: ['certificateFull', 'palarsoft'],
