@@ -1,6 +1,6 @@
 # Devansh Bhardwaj — portfolio
 
-B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota), founder of [Orbnet](https://orbnet.in), and frontend developer.
+B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota), founder of [Orbnet](https://orbnet.in), and full-stack developer.
 
 **Live:** https://i-am-devansh-bhardwaj.github.io/Portfolio/
 
@@ -10,7 +10,7 @@ A single scrolling page with a light, editorial look, Google-colour shapes and h
 
 - **Hero**: floating tiles for GitHub, YouTube, email and LinkedIn around my photo, which drift toward the pointer
 - **Work**, sorted into five groups you can filter:
-  - **Our platform**: [Orbnet](https://orbnet.in) and Hackathon Paradise
+  - **Our platform**: [Orbnet](https://orbnet.in) (MSME registered, Udyam UDYAM-RJ-17-0709210) and Hackathon Paradise
   - **Client projects**: [Avichal Techno Labs](https://avichaltechnolabs.com/) and [Vidhyasthali Library](https://www.vidhyasthalilibrary.online/)
   - **Personal project**: [NextTool](https://www.nexttool.in/)
   - **In progress**: Shree Falodi Finpro and a café website
@@ -20,10 +20,6 @@ A single scrolling page with a light, editorial look, Google-colour shapes and h
 
 Shree Falodi Finpro is a client's website that's still being built, so it is shown with screenshots only and not linked.
 
-## Bonus: Devansh OS
-
-[Devansh OS](https://i-am-devansh-bhardwaj.github.io/Portfolio/os.html) is the same portfolio as a desktop in the browser: windows you can drag, snap and minimise to a dock, Spotlight (**⌘K / Ctrl+K**), Mission Control (**F3**), a Control Center, a right-click menu, a light and dark mode, and a terminal (try `help`, `neofetch`, `ls`, `man devansh`, `ask what is orbnet`). On phones it becomes a home screen.
-
 ## Built with
 
 Plain HTML, CSS and JavaScript, with no framework and no build step.
@@ -32,11 +28,7 @@ Plain HTML, CSS and JavaScript, with no framework and no build step.
 index.html      the main page
 site.css        main page styles
 site.js         clock, scroll reveals, hero tiles, image viewer, Ask Devan
-devan.js        Devan's answers, question matching and suggestions (shared by both pages)
-os.html         Devansh OS
-style.css       Devansh OS styles
-script.js       Devansh OS window manager, Spotlight, terminal and chat
-background.js   Devansh OS WebGL particle wallpaper
+devan.js        Devan's answers, question matching and suggestions
 ```
 
 ## Run locally

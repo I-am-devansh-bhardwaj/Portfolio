@@ -1,12 +1,12 @@
 /**
  * DEVAN — the shared brain behind "Ask Devan"
  * Hand-written answers, a keyword scorer that picks the right one, and the
- * follow-up chips. Used by both the main portfolio (site.js) and Devansh OS
- * (script.js), so a fact only ever needs correcting here.
+ * follow-up chips. The page (site.js) renders them, so a fact only ever
+ * needs correcting here.
  *
  * Chips are data: { label, query } asks Devan again, { label, url } opens a
- * link, { label, action } names something the page does (each page maps the
- * action names to its own behaviour).
+ * link, { label, action } names something the page does (site.js maps the
+ * action names to scrolling or opening an image).
  */
 
 (function () {
@@ -18,7 +18,7 @@
     const KNOWLEDGE_BASE = {
         email: "devanshbhardwaj375@gmail.com",
 
-        about: `I'm a second-year B.Tech CSE student at Global Institute of Technology (GIT), Jaipur, affiliated to Rajasthan Technical University (RTU), Kota. In first year I started **Orbnet**, our internship platform for students, and Avichal Techno Labs became our first paying partner. I did a paid three-month frontend internship at **Palarsoft Internet Pvt. Ltd.**, I build websites for clients, and I made **NextTool** on the side.
+        about: `I'm a full-stack developer and a second-year B.Tech CSE student at Global Institute of Technology (GIT), Jaipur, affiliated to Rajasthan Technical University (RTU), Kota. In first year I started **Orbnet**, our internship platform for students, and Avichal Techno Labs became our first paying partner. I did a paid three-month frontend internship at **Palarsoft Internet Pvt. Ltd.**, I build websites for clients, and I made **NextTool** on the side.
 
 Right now most of my spare time goes into data structures and algorithms in C++.`,
 
@@ -27,7 +27,8 @@ Right now most of my spare time goes into data structures and algorithms in C++.
 - An internship discovery platform for students that also helps early-stage startups find talent.
 - It tracks the career pages of 80+ companies and brings every internship, trainee and entry-level role into one list, refreshed every 6 hours.
 - Avichal Techno Labs signed on as our first paying partner.
-- I run it end to end: building the platform, deploying it, onboarding users and running the Google Ads campaigns.
+- Orbnet is a registered MSME. Udyam number: UDYAM-RJ-17-0709210.
+- I run it end to end: building the front end and back end, deploying it, onboarding users and running the Google Ads campaigns.
 - Organised **Hackathon Paradise**, a 12-hour online hackathon with a ₹10K prize pool.
 - Live at [orbnet.in](https://orbnet.in)
 
@@ -74,9 +75,10 @@ Need a website? [Email me](mailto:devanshbhardwaj375@gmail.com).`,
         skills: `What I work with:
 
 - **Frontend:** HTML, CSS (grid, flexbox, animation), JavaScript (ES6+), Bootstrap 5
+- **Backend:** Node.js, Express, MongoDB
 - **Problem solving:** C and C++, data structures and algorithms
 - **Media:** HeyGen, DaVinci Resolve 19, Canva, prompt engineering
-- **Tools:** Git and GitHub, VS Code, MongoDB basics, Google Ads
+- **Tools:** Git and GitHub, VS Code, Google Ads, AI coding assistants
 
 Right now I'm working through DSA in C++ alongside my B.Tech coursework.`,
 
@@ -152,16 +154,16 @@ Plus **Algorithm Soft**, my YouTube channel.`,
 - YouTube: [@algorithmsoft](https://www.youtube.com/@algorithmsoft)
 - Based in Jaipur, Rajasthan, India
 
-I'm open to frontend roles, internships and collaborations.`,
+I'm open to full-stack roles, internships and collaborations.`,
 
         resume: `The short version:
 
 - **Education:** B.Tech CSE, second year, Global Institute of Technology (GIT), Jaipur, affiliated to RTU Kota
 - **Experience:** paid frontend developer intern, Palarsoft Internet Pvt. Ltd. (MCA-recognised certificate)
-- **Startup:** founder and developer, Orbnet ([orbnet.in](https://orbnet.in))
+- **Startup:** founder and developer, Orbnet ([orbnet.in](https://orbnet.in)), a registered MSME (UDYAM-RJ-17-0709210)
 - **Client work:** Avichal Techno Labs and Vidhyasthali Library (live); Shree Falodi Finpro and a café site (in progress)
 - **Personal project:** NextTool ([nexttool.in](https://www.nexttool.in/))
-- **Stack:** HTML, CSS, JavaScript, Bootstrap, C++, HeyGen, DaVinci Resolve`,
+- **Stack:** HTML, CSS, JavaScript, Bootstrap, Node.js, Express, MongoDB, C++`,
 
         greeting: `Hey, I'm **Devan**, Devansh's AI twin. I answer as him, using words he wrote himself.
 
@@ -173,7 +175,7 @@ Ask me anything about his work and I'll answer in his voice: his startup Orbnet,
 
 Every answer is written by Devansh himself, so what you read is exactly what he'd tell you.`,
 
-        overview: `I'm a second-year B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota). I run Orbnet ([orbnet.in](https://orbnet.in)), build websites for clients like [avichaltechnolabs.com](https://avichaltechnolabs.com/) and [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/), made [NextTool](https://www.nexttool.in/), and did a paid frontend internship at Palarsoft.
+        overview: `I'm a full-stack developer and a second-year B.Tech CSE student at GIT Jaipur (affiliated to RTU Kota). I run Orbnet ([orbnet.in](https://orbnet.in)), build websites for clients like [avichaltechnolabs.com](https://avichaltechnolabs.com/) and [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/), made [NextTool](https://www.nexttool.in/), and did a paid frontend internship at Palarsoft.
 
 Some things you could ask about:
 
@@ -200,15 +202,15 @@ Some things you could ask about:
         { id: 'inprogress', terms: [[4, 'cafe', 'café', 'in progress', 'work in progress', 'upcoming', 'pipeline'], [3, 'working on', 'currently building', 'right now', 'cooking']] },
         { id: 'creative', terms: [[3, 'algorithm soft', 'youtube', 'yt', 'channel'], [2, 'videos?', 'creative']] },
         { id: 'hackathon', terms: [[3, 'hackathons?', 'paradise'], [2, 'organi[sz](er|ing|e|ed)', 'leadership', 'events?', 'prizes?', 'sponsors?', 'competition'], [1, 'lead']] },
-        { id: 'orbnet', terms: [[3, 'orbnet'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*', 'partner']] },
+        { id: 'orbnet', terms: [[3, 'orbnet', 'msme', 'udyam', 'registered company', 'company registration'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*', 'partner']] },
         { id: 'palarsoft', terms: [[3, 'palarsoft'], [2, 'internships?', 'intern', 'experience', 'jobs?', 'career', 'employment'], [1, 'professional', 'company']] },
         { id: 'contact', terms: [[3, 'contact', 'hire', 'hiring', 'email', 'linkedin', 'github', 'get in touch'], [2, 'reach', 'collaborat\\w*', 'message', 'available', 'repos?']] },
         { id: 'resume', terms: [[3, 'resume', 'cv']] },
-        { id: 'skills', terms: [[3, 'skills?', 'stack', 'heygen', 'davinci', 'canva', 'prompt engineering', 'c\\+\\+', 'dsa', 'javascript', 'html', 'css', 'bootstrap', 'mongo(db)?', 'data structures'], [2, 'tech(nical|nologies|nology)?', 'languages?', 'algorithms?', 'coding', 'programming', 'tools']] },
+        { id: 'skills', terms: [[3, 'skills?', 'stack', 'full ?stack', 'back ?end', 'node(\\.?js)?', 'express', 'heygen', 'davinci', 'canva', 'prompt engineering', 'c\\+\\+', 'dsa', 'javascript', 'html', 'css', 'bootstrap', 'mongo(db)?', 'data structures'], [2, 'tech(nical|nologies|nology)?', 'languages?', 'algorithms?', 'coding', 'programming', 'tools']] },
         { id: 'projects', terms: [[3, 'projects?', 'shipped', 'showcase'], [1, 'built', 'build', 'work', 'made', 'apps?', 'live']] },
         { id: 'about', terms: [[3, 'about (yourself|you)', 'who are you', 'bio', 'yourself'], [2, 'background', 'college', 'education', 'degree', 'university', 'git jaipur', 'rtu', 'kota', 'story', 'journey'], [1, 'studying', 'student', 'devansh', 'him', 'he']] },
         { id: 'overview', terms: [[3, 'overview', 'summary', 'portfolio', 'everything']] },
-        { id: 'devan', terms: [[4, 'devan', 'what is this', 'are you (an )?(ai|bot|robot|real|human)', 'chat ?bot', 'ai twin', 'how does this work', 'devansh os', 'operating system'], [2, 'who am i talking to', 'are you devansh']] }
+        { id: 'devan', terms: [[4, 'devan', 'what is this', 'are you (an )?(ai|bot|robot|real|human)', 'chat ?bot', 'ai twin', 'how does this work'], [2, 'who am i talking to', 'are you devansh']] }
     ];
 
     // Compile once: each term becomes a whole-word, case-insensitive regex
@@ -238,7 +240,7 @@ Some things you could ask about:
     // FOLLOW-UP CHIPS
     // ===================================================================
     const PERSPECTIVE_NOTES = {
-        Engineer: "> From the engineering side: semantic HTML, CSS that stays maintainable as a site grows, plain JavaScript where a framework isn't needed, and getting time and space complexity right in C++.",
+        Engineer: "> From the engineering side: semantic HTML and CSS that stays maintainable, plain JavaScript where a framework isn't needed, Node.js and Express with MongoDB on the back end, and getting time and space complexity right in C++.",
         Founder: "> From the founder side: ship early, listen to users, and land real partners. Avichal Techno Labs was the first. The rest follows from that.",
         Creator: "> From the creator side: I also run Algorithm Soft, a YouTube channel where I make educational programming videos."
     };

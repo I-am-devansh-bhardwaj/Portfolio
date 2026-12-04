@@ -2,7 +2,7 @@
  * DEVANSH BHARDWAJ — portfolio page
  * Live Jaipur clock, scroll reveals, the floating hero tiles and shapes,
  * work filters, the image viewer and "Ask Devan" (answers come from
- * devan.js, shared with Devansh OS).
+ * devan.js).
  */
 
 (function () {

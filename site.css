@@ -3,7 +3,6 @@
    Soft lavender page, Google Sans with an italic serif accent,
    small monospace labels, floating hero tiles, Google-colour shapes
    and hand-drawn spot illustrations.
-   (Devansh OS has its own styles in style.css.)
    =================================================================== */
 
 :root {
@@ -298,9 +297,15 @@ code {
     text-align: right;
 }
 
-.top-os {
+.top-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--ink);
-    border-bottom: 1px solid currentColor;
+}
+
+.top-status .pulse {
+    background: var(--g-green);
 }
 
 /* ===================================================================
@@ -561,8 +566,7 @@ code {
 }
 
 .section-head h2,
-.bento-intro h2,
-.os-copy h2 {
+.bento-intro h2 {
     font-size: clamp(40px, 6vw, 76px);
     font-weight: 500;
     line-height: 1;
@@ -571,8 +575,7 @@ code {
 }
 
 .section-head h2 .serif,
-.bento-intro h2 .serif,
-.os-copy h2 .serif {
+.bento-intro h2 .serif {
     font-size: 1.1em;
 }
 
@@ -974,57 +977,6 @@ code {
 .skill-col li img {
     width: 18px;
     height: 18px;
-}
-
-/* ===================================================================
-   DEVANSH OS TEASER
-   =================================================================== */
-
-.os-card {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    align-items: center;
-    gap: 34px;
-    padding: clamp(26px, 4vw, 48px);
-    border-radius: 36px;
-    background: var(--ink);
-    color: rgba(255, 255, 255, 0.72);
-    overflow: hidden;
-    transition: transform 0.45s var(--ease);
-}
-
-.os-card:hover {
-    transform: translateY(-6px);
-}
-
-.os-copy h2 {
-    color: #fff;
-    margin: 12px 0 16px;
-}
-
-.os-copy .label {
-    color: rgba(255, 255, 255, 0.5);
-}
-
-.os-copy code {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-}
-
-.os-copy .btn {
-    margin-top: 24px;
-}
-
-.os-shot {
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-    transform: rotate(-2deg);
-    transition: transform 0.6s var(--ease);
-}
-
-.os-card:hover .os-shot {
-    transform: rotate(0deg) scale(1.02);
 }
 
 /* ===================================================================
@@ -1528,10 +1480,6 @@ code {
         grid-template-columns: 1fr;
         gap: 6px;
         padding: 22px 4px;
-    }
-
-    .os-card {
-        grid-template-columns: 1fr;
     }
 
     /* the nav and Ask Devan share one bar at the bottom */
@@ -2130,5 +2078,108 @@ code {
     .squiggle path {
         animation: none;
         stroke-dashoffset: 0;
+    }
+}
+
+/* ---------- MSME badge on the Orbnet card ---------- */
+.msme {
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, auto) auto;
+    align-items: center;
+    align-self: flex-start;
+    gap: 10px;
+    padding: 8px 14px 8px 10px;
+    border-radius: 14px;
+    background: #e6f4ea;
+    color: #0d652d;
+    font-size: 14px;
+    line-height: 1.3;
+    transition: background 0.2s, border-radius 0.35s var(--spring);
+}
+
+.msme:hover {
+    background: #ceead6;
+    border-radius: 22px;
+}
+
+.msme svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.msme .seal {
+    fill: var(--g-green-d);
+}
+
+.msme .tick {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.msme b {
+    font-weight: 600;
+}
+
+.msme > span:first-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 6px;
+}
+
+.msme .mono {
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+    .msme {
+        grid-template-columns: auto minmax(0, 1fr);
+        row-gap: 4px;
+    }
+
+    .msme span.msme-go {
+        grid-column: 2;
+        padding-left: 0;
+        border-left: 0;
+    }
+}
+
+.msme .msme-go {
+    padding-left: 10px;
+    border-left: 1px solid rgba(13, 101, 45, 0.25);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: #137333;
+}
+
+/* ---------- skills: five columns (frontend, backend, problem solving, tools, video) ---------- */
+.skills {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1180px) {
+    .skills {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skills > :last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .skills {
+        grid-template-columns: 1fr;
     }
 }
