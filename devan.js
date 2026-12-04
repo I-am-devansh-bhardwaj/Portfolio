@@ -31,7 +31,7 @@ Right now most of my spare time goes into data structures and algorithms in C++.
 - Orbnet is a registered MSME. Udyam number: UDYAM-RJ-17-0709210.
 - I run it end to end: building the front end and back end, deploying it, onboarding users and running the Google Ads campaigns.
 - Organised **Hackathon Paradise**, a 12-hour online hackathon with a ₹10K prize pool.
-- Live at [orbnet.in](https://orbnet.in)
+- Live at [orbnet.in](https://orbnet.in). Follow it on [LinkedIn](https://www.linkedin.com/company/116884240/) and [Instagram](https://www.instagram.com/orbnet.in/).
 
 Why I started it: in first year I watched classmates who wanted real experience struggle to find internships that taught them anything. Orbnet connects them with startups that need the help.`,
 
@@ -46,9 +46,9 @@ The certificate is recognised under the Ministry of Corporate Affairs (MCA), Gov
 
         finpro: `**Shree Falodi Finpro**: client project, in progress.
 
-I'm building the website for Shree Falodi Finpro, a loan advisory in Kota, Rajasthan: a page for each kind of loan and insurance, an EMI calculator and lender comparisons.
+It's a website for Shree Falodi Finpro, a loan advisory in Kota, Rajasthan: a page for each kind of loan and insurance, an EMI calculator and lender comparisons. I'm doing the front end.
 
-It's still in progress and it's a client's site, so I don't link to it here.`,
+It's still in progress and it's a client's site, so I don't show the design or link to it here.`,
 
         avichal: `**Avichal Techno Labs**: client project. [avichaltechnolabs.com](https://avichaltechnolabs.com/)
 
@@ -66,9 +66,9 @@ I designed and built the website for Vidhyasthali Library, a library and reading
 
 - **Avichal Techno Labs**: IT solutions and digital marketing company in Jaipur. Live at [avichaltechnolabs.com](https://avichaltechnolabs.com/)
 - **Vidhyasthali Library**: reading hall in Barmer. Live at [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
-- **Shree Falodi Finpro**: loan advisory in Kota. In progress.
-- **A café website**: in progress.
+- **Shree Falodi Finpro**: loan advisory in Kota. In progress; I'm doing the front end.
 - **A clothing brand website**: in progress. It's confidential, so no name or link yet.
+- **A café website**: up next. The project hasn't started yet.
 
 Need a website? [Email me](mailto:devanshbhardwaj375@gmail.com).`,
 
@@ -113,9 +113,10 @@ A free toolkit site with 30+ tools: merge and split PDFs, compress images, make 
 
         inprogress: `On my desk right now:
 
-- **Shree Falodi Finpro**: website for a loan advisory in Kota. It's a client's site, so it isn't linked.
-- **A café website**: still at the design stage.
+- **Shree Falodi Finpro**: website for a loan advisory in Kota. I'm doing the front end. It's a client's site, so I don't show the design or link it.
 - **A clothing brand website**: being built now. The project is confidential and I don't have permission to show it yet, so I can't share the name, a link or screenshots.
+
+Up next: **a café website**. The project hasn't started yet.
 
 Screenshots go up here once they're live and I'm allowed to show them.`,
 
@@ -135,11 +136,11 @@ You can view the full-resolution copy and download it right here.`,
 - **Avichal Techno Labs**: [avichaltechnolabs.com](https://avichaltechnolabs.com/)
 - **Vidhyasthali Library**: [vidhyasthalilibrary.online](https://www.vidhyasthalilibrary.online/)
 
+**In progress**
+- **Shree Falodi Finpro** (front end) and a **clothing brand website** (confidential). A **café website** is up next.
+
 **Personal project**
 - **NextTool**: 30+ free browser tools. [nexttool.in](https://www.nexttool.in/)
-
-**In progress**
-- **Shree Falodi Finpro**, a **café website** and a **clothing brand website** (confidential).
 
 **Paid internship**
 - **Palarsoft**: the company site ([palarsoft.online](https://palarsoft.online/)) and blog sites for clients.
@@ -162,7 +163,7 @@ I'm open to full-stack roles, internships and collaborations.`,
 - **Education:** B.Tech CSE, second year, Global Institute of Technology (GIT), Jaipur, affiliated with RTU Kota
 - **Experience:** paid internship at Palarsoft Internet Pvt. Ltd., full-stack development on real projects (MCA-recognised certificate)
 - **Startup:** founder and developer, Orbnet ([orbnet.in](https://orbnet.in)), a registered MSME (UDYAM-RJ-17-0709210)
-- **Client work:** Avichal Techno Labs and Vidhyasthali Library (live); Shree Falodi Finpro, a café site and a clothing brand site (in progress)
+- **Client work:** Avichal Techno Labs and Vidhyasthali Library (live); Shree Falodi Finpro (front end) and a clothing brand site (in progress); a café site up next
 - **Personal project:** NextTool ([nexttool.in](https://www.nexttool.in/))
 - **Stack:** HTML, CSS, JavaScript, Bootstrap, Node.js, Express, MongoDB, C++`,
 
@@ -203,7 +204,7 @@ Some things you could ask about:
         { id: 'inprogress', terms: [[4, 'cafe', 'café', 'in progress', 'work in progress', 'upcoming', 'pipeline', 'cloth(ing|es)?', 'apparel', 'fashion', 'garments?', 't-?shirts?', 'confidential'], [3, 'working on', 'currently building', 'right now', 'cooking']] },
         { id: 'creative', terms: [[3, 'algorithm soft', 'youtube', 'yt', 'channel'], [2, 'videos?', 'creative']] },
         { id: 'hackathon', terms: [[3, 'hackathons?', 'paradise'], [2, 'organi[sz](er|ing|e|ed)', 'leadership', 'events?', 'prizes?', 'sponsors?', 'competition'], [1, 'lead']] },
-        { id: 'orbnet', terms: [[3, 'orbnet', 'msme', 'udyam', 'registered company', 'company registration'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*']] },
+        { id: 'orbnet', terms: [[3, 'orbnet', 'msme', 'udyam', 'registered company', 'company registration', 'instagram', 'insta'], [2, 'startups?', 'founder', 'found(ed|ing)?', 'entrepreneur\\w*']] },
         { id: 'palarsoft', terms: [[6, 'palarsoft'], [2, 'internships?', 'intern', 'experience', 'jobs?', 'career', 'employment'], [1, 'professional', 'company']] },
         { id: 'contact', terms: [[3, 'contact', 'hire', 'hiring', 'email', 'linkedin', 'github', 'get in touch'], [2, 'reach', 'collaborat\\w*', 'message', 'available', 'repos?']] },
         { id: 'resume', terms: [[3, 'resume', 'cv']] },
@@ -261,7 +262,7 @@ Some things you could ask about:
         inprogress: { label: "In progress", query: "What are you working on right now?" },
         projectsApp: { label: "See all work", action: 'projects' },
         orbnetApp: { label: "See screenshots", action: 'project:orbnet' },
-        finproApp: { label: "See screenshots", action: 'project:finpro' },
+        finproApp: { label: "Show the card", action: 'project:finpro' },
         finproCard: { label: "Shree Falodi Finpro", action: 'project:finpro' },
         avichalApp: { label: "See screenshots", action: 'project:avichal' },
         libraryApp: { label: "See screenshots", action: 'project:library' },
@@ -273,6 +274,8 @@ Some things you could ask about:
         youtubeApp: { label: "Watch videos", action: 'youtube' },
         contactApp: { label: "Contact details", action: 'contact' },
         visitOrbnet: { label: "Visit orbnet.in", url: "https://orbnet.in" },
+        orbnetLinkedin: { label: "Orbnet on LinkedIn", url: "https://www.linkedin.com/company/116884240/" },
+        orbnetInstagram: { label: "Orbnet on Instagram", url: "https://www.instagram.com/orbnet.in/" },
         visitAvichal: { label: "Visit avichaltechnolabs.com", url: "https://avichaltechnolabs.com/" },
         visitNexttool: { label: "Visit nexttool.in", url: "https://www.nexttool.in/" },
         visitPalarsoft: { label: "Visit palarsoft.online", url: "https://palarsoft.online/" },
@@ -289,7 +292,7 @@ Some things you could ask about:
     const RESPONSES = {
         greeting: ['about', 'orbnet', 'freelance', 'nexttool'],
         devan: ['about', 'projects', 'contact'],
-        orbnet: ['visitOrbnet', 'orbnetApp', 'hackathon'],
+        orbnet: ['visitOrbnet', 'orbnetLinkedin', 'orbnetInstagram', 'hackathon'],
         finpro: ['finproApp', 'inprogress', 'email'],
         nexttool: ['visitNexttool', 'nexttoolApp', 'projects'],
         inprogress: ['progressApp', 'freelance', 'email'],
